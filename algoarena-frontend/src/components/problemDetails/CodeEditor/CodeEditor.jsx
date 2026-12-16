@@ -4,7 +4,8 @@ function CodeEditor({
     code,
     setCode,
     language,
-    onSubmit
+    onSubmit,
+    running
 }) {
 
     return (
@@ -59,8 +60,9 @@ function CodeEditor({
                 <button
                     className="submit-code-button"
                     onClick={onSubmit}
+                    disabled={running}
                 >
-                    Submit Code
+                    {running ? "Running…" : "Submit Code"}
                     <span>→</span>
                 </button>
 

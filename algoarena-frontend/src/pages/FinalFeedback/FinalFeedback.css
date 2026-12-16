@@ -577,3 +577,13 @@
     }
 }
 
+
+.practice-mode-notice {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #3b4252;
+    border-radius: 8px;
+    color: #e2e8f0;
+    background: #17202e;
+    font-size: 14px;
+}

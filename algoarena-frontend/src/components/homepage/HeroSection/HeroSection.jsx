@@ -1,11 +1,11 @@
+import API_URL, { apiFetch } from "../../../config/api";
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getLoggedInUserId } from "../../../services/authUtils";
 import "./HeroSection.css";
 
-const API_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:8080";
+
 
 function HeroSection() {
     const [dashboard, setDashboard] = useState(null);
@@ -25,7 +25,7 @@ function HeroSection() {
             }
 
             try {
-                const response = await fetch(
+                const response = await apiFetch(
                     `${API_URL}/api/dashboard/user/${userId}`
                 );
 

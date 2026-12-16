@@ -34,6 +34,8 @@ export const runCode = async (
 
         code: code,
 
+        language: "JavaScript",
+
         userId: Number(userId)
 
     };

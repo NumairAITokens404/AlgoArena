@@ -1,0 +1,109 @@
+import { before, after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import mongoose from 'mongoose';
+import { MongoMemoryServer } from 'mongodb-memory-server-core';
+import request from 'supertest';
+import { createApp } from '../server/app.js';
+import { initializeModels, User, Evaluation, Submission, QuizQuestion } from '../server/models.js';
+import { seedProblems } from '../server/data/problems.js';
+import { createAi } from '../server/services/ai.js';
+
+let mongo, app, agent, user;
+const code = 'function twoSum(nums,target){for(let i=0;i<nums.length;i++)for(let j=i+1;j<nums.length;j++)if(nums[i]+nums[j]===target)return [i,j];}';
+before(async () => {
+  mongo = await MongoMemoryServer.create();
+  await mongoose.connect(mongo.getUri('algoarena-tests'));
+  await initializeModels();
+  await seedProblems();
+  app = createApp({ ai: createAi({ apiKey: '' }), localExecution: true });
+  agent = request.agent(app);
+  const response = await agent.post('/api/users/register').send({ name: 'Test User', email: 'TEST@example.com', password: 'password123' }).expect(201);
+  user = response.body;
+});
+after(async () => { await mongoose.disconnect(); if (mongo) await mongo.stop(); });
+test('registration returns a safe payload, hashes passwords, and uses a session', async () => {
+  assert.equal(user.email, 'test@example.com');
+  assert.equal(typeof user.userId, 'number');
+  assert.equal(user.password, undefined);
+  const stored = await User.findById(user.userId).select('+password');
+  assert.notEqual(stored.password, 'password123');
+  await agent.get('/api/users/me').expect(200);
+  await request(app).get(`/api/dashboard/user/${user.userId}`).expect(401);
+  await agent.post('/api/users/register').send({ name: 'Again', email: 'test@example.com', password: 'password123' }).expect(409);
+  await request(app).post('/api/users/login').send({ email: 'test@example.com', password: 'incorrect' }).expect(401);
+});
+test('seeds complete problems once and never exposes hidden test cases', async () => {
+  await seedProblems();
+  const { body } = await request(app).get('/api/problems').expect(200);
+  assert.equal(body.length, 10);
+  assert.equal(body[0].testCases, undefined);
+  assert.equal(body[0].learning, undefined);
+  assert.ok(body[0].examples.every(example => !example.hidden));
+  await request(app).get('/api/problems/nope').expect(400);
+  await request(app).get('/api/problems/999').expect(404);
+});
+test('full practice journey saves answers, caches feedback, deduplicates quizzes and updates progress', async () => {
+  const run = await agent.post('/api/code-execution/run').send({ problemId: 1, code, userId: 99999 }).expect(200);
+  assert.equal(run.body.status, 'ACCEPTED');
+  const submissionId = run.body.submissionId;
+  assert.equal((await Submission.findById(submissionId)).userId, user.userId);
+  const [first, second] = await Promise.all([1,2].map(() => agent.post('/api/quiz-questions/generate').send({ submissionId, problemId: 1 }).expect(200)));
+  assert.equal(first.body.length, 5);
+  assert.deepEqual(first.body.map(q => q.id), second.body.map(q => q.id));
+  assert.equal(await QuizQuestion.countDocuments({ submissionId }), 5);
+  await agent.post(`/api/quiz-questions/generate?submissionId=${submissionId}&problemId=1`).expect(200);
+  await agent.post('/api/quiz-questions/generate').expect(400);
+  await agent.post('/api/quiz-questions/generate').set('Origin', 'http://127.0.0.1:5173').send({ submissionId }).expect(200);
+  await agent.post('/api/quiz-questions/generate').set('Origin', 'https://untrusted.example').send({ submissionId }).expect(403);
+  await agent.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(409);
+  for (const q of first.body) {
+    await agent.post('/api/quiz-answers').send({ submissionId, questionId: q.id, userId: 99999, answer: 'I compare each pair of distinct indices and return the pair that adds up to target.' }).expect(201);
+  }
+  const report = await agent.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
+  assert.equal(report.body.provider, 'practice');
+  assert.match(report.body.overallUnderstanding, /not been graded/);
+  assert.equal(await Evaluation.countDocuments({ submissionId }), 0);
+  const cached = await agent.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
+  assert.deepEqual(cached.body, report.body);
+  const dashboard = await agent.get(`/api/dashboard/user/${user.userId}`).expect(200);
+  assert.equal(dashboard.body.solvedQuestions, 1);
+  assert.equal(dashboard.body.overallPercentage, 10);
+  assert.equal(dashboard.body.recommendations[0].problems[0].problemId, 2);
+  await agent.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);
+  assert.equal((await agent.get(`/api/dashboard/user/${user.userId}`)).body.solvedQuestions, 1);
+});
+test('account boundaries prevent reading or attaching answers to other users submissions', async () => {
+  const other = request.agent(app);
+  await other.post('/api/users/register').send({ name: 'Other', email: 'other@example.com', password: 'password123' }).expect(201);
+  const submission = await Submission.findOne({ userId: user.userId });
+  await other.get(`/api/dashboard/user/${user.userId}`).expect(403);
+  await other.get(`/api/quiz-questions/submission/${submission.id}`).expect(403);
+  await other.get(`/api/evaluations/submission/${submission.id}/final-feedback`).expect(403);
+  await other.post('/api/quiz-questions/generate').send({ submissionId: submission.id }).expect(403);
+  await agent.post('/api/quiz-answers').send({ submissionId: submission.id, questionId: 99999, answer: 'not valid' }).expect(400);
+});
+test('AI journey analyses the submitted code and grades all five answers once', async () => {
+  let analyzed = 0, graded = 0, reported = 0;
+  const ai = {
+    enabled: true,
+    analyze: async (_problem, actualCode) => { assert.equal(actualCode, code); analyzed++; return { approach: 'Brute Force', technique: 'Nested Loops', timeComplexity: 'O(n²)', spaceComplexity: 'O(1)', strengths: 'Checks pairs', improvementOpportunity: 'Avoid repeated lookups', optimalApproach: 'Hash Map', optimalTimeComplexity: 'O(n)', optimalSpaceComplexity: 'O(n)' }; },
+    questions: async () => ['Explain your loops.', 'Why does it work?', 'What is the complexity?', 'Which edge cases matter?', 'How could you improve it?'],
+    evaluate: async () => { graded++; return { understandingLevel: 'PARTIAL', feedback: 'Explain why the inner loop starts after the outer index.' }; },
+    report: async () => { reported++; return { overallUnderstanding: 'You understand pair comparisons.', whatYouUnderstand: ['Pair enumeration'], whatYouShouldImprove: ['Complexity reasoning'], keyTakeaway: 'Nested loops compare many pairs.', nextFocus: 'Hash Map' }; },
+  };
+  const aiAgent = request.agent(createApp({ ai, localExecution: true }));
+  await aiAgent.post('/api/users/login').send({ email: 'test@example.com', password: 'password123' }).expect(200);
+  const run = await aiAgent.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);
+  const submissionId = run.body.submissionId;
+  const quiz = await aiAgent.post('/api/quiz-questions/generate').send({ submissionId }).expect(200);
+  for (const q of quiz.body) await aiAgent.post('/api/quiz-answers').send({ submissionId, questionId: q.id, answer: 'I test each pair.' }).expect(201);
+  const [first, second] = await Promise.all([1,2].map(() => aiAgent.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200)));
+  assert.equal(first.body.provider, 'gemini');
+  assert.deepEqual(first.body, second.body);
+  assert.equal(analyzed, 1); assert.equal(graded, 5); assert.equal(reported, 1);
+  assert.equal(await Evaluation.countDocuments({ submissionId }), 5);
+});
+test('logout invalidates the session', async () => {
+  await agent.post('/api/users/logout').expect(200);
+  await agent.get('/api/users/me').expect(401);
+});

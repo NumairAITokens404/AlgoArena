@@ -61,7 +61,7 @@ function ProblemDetails() {
         useState("");
 
     const [language, setLanguage] =
-        useState("Java");
+        useState("JavaScript");
 
     const [code, setCode] =
         useState("");
@@ -321,7 +321,7 @@ function ProblemDetails() {
              * ======================================
              */
 
-           navigate("/quiz", {
+           navigate(`/quiz?submissionId=${submissionId}`, {
     state: {
         submissionId,
         userId: Number(userId)
@@ -337,7 +337,7 @@ function ProblemDetails() {
 
 
             alert(
-                "Unable to start the quiz. Please try again."
+                err.response?.data?.message || "Unable to start the quiz. Please try again."
             );
 
 

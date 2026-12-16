@@ -1,6 +1,7 @@
+import API_URL, { apiFetch } from "../../../config/api";
 import { useEffect, useState } from "react";
 
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 
 import AuthModal
@@ -10,7 +11,6 @@ import "./Navbar.css";
 
 
 function Navbar() {
-    const navigate = useNavigate();
 
     const location = useLocation();
 
@@ -20,8 +20,9 @@ function Navbar() {
     const [authUser, setAuthUser] =
         useState(null);
 
-    const [isMobileMenuOpen, setIsMobileMenuOpen] =
-        useState(false);
+    const [mobileMenuPath, setMobileMenuPath] = useState(null);
+    const isMobileMenuOpen = mobileMenuPath === location.pathname;
+    const setIsMobileMenuOpen = (open) => setMobileMenuPath(open ? location.pathname : null);
 
 
     /*
@@ -101,13 +102,6 @@ useEffect(() => {
      * ===============================
      */
 
-    useEffect(() => {
-
-        setIsMobileMenuOpen(false);
-
-    }, [location.pathname]);
-
-
     /*
      * ===============================
      * LOGIN SUCCESS
@@ -139,7 +133,10 @@ useEffect(() => {
      * ===============================
      */
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
+
+        await apiFetch(`${API_URL}/api/users/logout`, { method: "POST" });
+        localStorage.removeItem("userId");
 
         localStorage.removeItem(
             "algoarenaUser"

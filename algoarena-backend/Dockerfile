@@ -1,22 +1,15 @@
-FROM maven:3.9-eclipse-temurin-21 AS build
-
+# Build from the repository root:
+# docker build -f algoarena-backend/Dockerfile -t algoarena .
+FROM node:22-bookworm-slim AS build
 WORKDIR /app
-
-COPY pom.xml .
-
-RUN mvn dependency:go-offline -B
-
-COPY src ./src
-
-RUN mvn clean package -DskipTests
-
-
-FROM eclipse-temurin:21-jdk
-
-WORKDIR /app
-
-COPY --from=build /app/target/algoarena-backend-0.0.1-SNAPSHOT.jar app.jar
-
+COPY package*.json ./
+COPY algoarena-backend/package.json algoarena-backend/package.json
+COPY algoarena-frontend/package.json algoarena-frontend/package.json
+RUN npm ci
+COPY algoarena-frontend algoarena-frontend
+COPY algoarena-backend/server algoarena-backend/server
+RUN npm run build
+ENV NODE_ENV=production HOST=0.0.0.0 ENABLE_LOCAL_EXECUTION=false
 EXPOSE 8080
-
-CMD ["java", "-jar", "app.jar"]
+USER node
+CMD ["node", "algoarena-backend/server/index.js"]

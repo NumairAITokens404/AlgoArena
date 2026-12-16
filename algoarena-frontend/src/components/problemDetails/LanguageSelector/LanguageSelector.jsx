@@ -3,7 +3,7 @@ import "./LanguageSelector.css";
 function LanguageSelector({ language, setLanguage }) {
 
     const languages = [
-        "Java"
+        "JavaScript"
     ];
 
     return (

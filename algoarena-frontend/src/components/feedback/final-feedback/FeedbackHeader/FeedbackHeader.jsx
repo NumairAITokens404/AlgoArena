@@ -1,12 +1,12 @@
 import "./FeedbackHeader.css";
 
-function FeedbackHeader() {
+function FeedbackHeader({ practiceMode = false }) {
     return (
         <header className="feedback-header">
             <div className="feedback-header-content">
                 <div className="feedback-header-badge">
                     <span className="feedback-header-badge-icon">✦</span>
-                    AI-POWERED ANALYSIS
+                    {practiceMode ? "PRACTICE REPORT" : "AI-POWERED ANALYSIS"}
                 </div>
 
                 <h1 className="feedback-header-title">
