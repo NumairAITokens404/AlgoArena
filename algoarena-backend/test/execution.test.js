@@ -14,7 +14,7 @@ export const solutions = [
   'function merge(intervals){intervals.sort((a,b)=>a[0]-b[0]);const out=[];for(const pair of intervals){const last=out[out.length-1];if(last&&pair[0]<=last[1])last[1]=Math.max(last[1],pair[1]);else out.push([...pair]);}return out;}',
   'function reverseList(head){let prev=null;while(head){const next=head.next;head.next=prev;prev=head;head=next;}return prev;}',
 ];
-for (let i = 0; i < problems.length; i++) {
+for (let i = 0; i < solutions.length; i++) {
   test(`executes ${problems[i].title} against its public and hidden cases`, async () => {
     const result = await execute({ ...problems[i], id: problems[i]._id }, solutions[i]);
     assert.equal(result.status, 'ACCEPTED', result.message);

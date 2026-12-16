@@ -17,42 +17,40 @@ function Problems({ onRequireLogin }) {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [reload, setReload] = useState(0);
 
 
     useEffect(() => {
-
-        const fetchProblems = async () => {
-
-            try {
-
-                setLoading(true);
-                setError("");
-
-                const data = await getAllProblems();
-
-                setProblems(data);
-
-            } catch (err) {
-
-                console.error(
-                    "Error fetching problems:",
-                    err
-                );
-
-                setError(
-                    "Unable to load problems."
-                );
-
-            } finally {
-
-                setLoading(false);
-
+        const controller = new AbortController();
+        let retryTimer;
+        async function fetchProblems() {
+            for (let attempt = 0; attempt < 5; attempt++) {
+                try {
+                    const data = await getAllProblems({ signal: controller.signal });
+                    if (controller.signal.aborted) return;
+                    setProblems(data);
+                    setError("");
+                    setLoading(false);
+                    return;
+                } catch (err) {
+                    if (controller.signal.aborted) return;
+                    const transient = !err.response || [502, 503, 504].includes(err.response.status);
+                    if (!transient || attempt === 4) {
+                        setError("Unable to load problems.");
+                        setLoading(false);
+                        return;
+                    }
+                    // Vite can be ready before the API has started MongoDB and seeded problems.
+                    await new Promise(resolve => {
+                        retryTimer = setTimeout(resolve, 500 * 2 ** attempt);
+                        controller.signal.addEventListener('abort', resolve, { once: true });
+                    });
+                }
             }
-        };
-
-        fetchProblems();
-
-    }, []);
+        }
+        void fetchProblems();
+        return () => { controller.abort(); clearTimeout(retryTimer); };
+    }, [reload]);
 
 
     const filteredProblems =
@@ -71,7 +69,7 @@ function Problems({ onRequireLogin }) {
 
             const matchesConcept =
                 concept === "ALL" ||
-                problem.concept === concept;
+                problem.concept.toUpperCase() === concept;
 
             return (
                 matchesSearch &&
@@ -137,8 +135,13 @@ function Problems({ onRequireLogin }) {
                             </h3>
 
                             <p>
-                                Please make sure the backend is running.
+                                The server may still be starting. Try loading the problems again.
                             </p>
+                            <button className="problems-retry-button" onClick={() => {
+                                setLoading(true);
+                                setError("");
+                                setReload(value => value + 1);
+                            }}>Try again</button>
 
                         </div>
 

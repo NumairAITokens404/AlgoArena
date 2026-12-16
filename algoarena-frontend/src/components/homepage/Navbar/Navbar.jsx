@@ -1,3 +1,4 @@
+import logoMark from "../../../assets/algoarena-logo.svg";
 import API_URL, { apiFetch } from "../../../config/api";
 import { useEffect, useState } from "react";
 
@@ -201,8 +202,10 @@ useEffect(() => {
                     <Link
                         to="/"
                         className="navbar-logo"
+                        aria-label="AlgoArena home"
                     >
-                        AlgoArena
+                        <img className="navbar-logo-mark" src={logoMark} alt="" width="40" height="40" />
+                        <span className="navbar-logo-wordmark">Algo<span>Arena</span></span>
                     </Link>
 
 

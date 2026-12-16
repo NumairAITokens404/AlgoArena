@@ -152,3 +152,37 @@
 .problem-details-error {
     color: #ef7474;
 }
+
+.problem-solve-gate {
+    min-height: 310px;
+    padding: clamp(24px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid var(--border-blue);
+    border-radius: 14px;
+    background: var(--navy-card);
+    color: var(--text-secondary);
+}
+.problem-solve-gate > svg { color: var(--blue-bright); }
+.problem-gate-label { color: var(--blue-soft); font-size: 11px; letter-spacing: 1.5px; font-weight: 700; }
+.problem-solve-gate h2 { margin: 0; color: var(--white); font-size: 24px; }
+.problem-solve-gate p { margin: 0; line-height: 1.7; max-width: 44ch; }
+.problem-login-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--blue);
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.problem-login-button:hover { background: var(--blue-bright); }
+.problem-register-link { color: var(--blue-soft); font-size: 13px; text-underline-offset: 4px; }
+.problem-login-button:focus-visible, .problem-register-link:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 4px; }

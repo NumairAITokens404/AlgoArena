@@ -38,10 +38,10 @@ const QUIZ_QUESTION_URL =
 // Get all problems
 // ===============================
 
-export const getAllProblems = async () => {
+export const getAllProblems = async (options = {}) => {
 
     const response =
-        await axios.get(PROBLEM_URL);
+        await axios.get(PROBLEM_URL, { timeout: 5000, ...options });
 
     return response.data;
 };

@@ -1,5 +1,6 @@
+import { getAuthRedirect } from "../../services/authUtils";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { registerUser } from "../../services/userService";
 
@@ -8,6 +9,8 @@ import "./Register.css";
 function Register() {
 
     const navigate = useNavigate();
+    const location = useLocation();
+    const redirect = getAuthRedirect(location.search);
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -57,7 +60,7 @@ function Register() {
              * Registration successful.
              * Send student to login.
              */
-            navigate("/login");
+            navigate(`/login?redirect=${encodeURIComponent(redirect)}`);
 
         } catch (error) {
 
@@ -248,7 +251,7 @@ function Register() {
                     <button
                         type="button"
                         onClick={() =>
-                            navigate("/login")
+                            navigate(`/login?redirect=${encodeURIComponent(redirect)}`)
                         }
                     >
                         Sign in

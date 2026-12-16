@@ -1,3 +1,4 @@
+import { summarizeActivity } from './services/activity.js';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -6,7 +7,7 @@ import { z } from 'zod';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
-import { User, Problem, Submission, QuizQuestion, QuizAnswer, Evaluation, create } from './models.js';
+import { User, Problem, Attempt, Submission, QuizQuestion, QuizAnswer, Evaluation, create } from './models.js';
 import { issueSession, requireUser, logout } from './auth.js';
 import { HttpError, positiveId } from './errors.js';
 import { publicProblem } from './data/problems.js';
@@ -17,7 +18,17 @@ import { dashboard, understandingSummary } from './services/dashboard.js';
 
 const credentials = z.object({ email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(6).max(72) });
 const registration = credentials.extend({ name: z.string().trim().min(1).max(100) });
-const executionInput = z.object({ problemId: z.coerce.number().int().positive(), code: z.string().trim().min(1).max(50000), language: z.literal('JavaScript').default('JavaScript') });
+const signalsSchema = z.object({
+  activeEditingSeconds: z.number().int().min(0).max(604800),
+  editEvents: z.number().int().min(0).max(1000000),
+  pasteEvents: z.number().int().min(0).max(1000000),
+  pastedCharacters: z.number().int().min(0).max(10000000),
+  largestInsertion: z.number().int().min(0).max(10000000),
+  tabSwitches: z.number().int().min(0).max(1000000),
+  focusLosses: z.number().int().min(0).max(1000000),
+  hiddenSeconds: z.number().int().min(0).max(604800),
+});
+const executionInput = z.object({ problemId: z.coerce.number().int().positive(), code: z.string().trim().min(1).max(50000), language: z.literal('JavaScript').default('JavaScript'), attemptId: z.number().int().positive().optional(), signals: signalsSchema.optional() });
 const quizInput = z.object({ submissionId: z.coerce.number().int().positive(), problemId: z.coerce.number().int().positive().optional() });
 const answerInput = z.object({ questionId: z.coerce.number().int().positive(), submissionId: z.coerce.number().int().positive(), answer: z.string().trim().min(1).max(10000) });
 
@@ -89,14 +100,26 @@ export function createApp({ ai = createAi(), localExecution = config.localExecut
     if (submission.userId !== req.userId) throw new HttpError(403, 'You cannot access this submission.');
     return submission;
   }
+  app.post('/api/attempts', async (req, res) => {
+    const problemId = positiveId(req.body?.problemId);
+    if (!await Problem.exists({ _id: problemId })) throw new HttpError(404, 'Problem not found.');
+    const attempt = await create(Attempt, { userId: req.userId, problemId, startedAt: new Date() });
+    res.status(201).json({ attemptId: attempt.id, startedAt: attempt.startedAt });
+  });
   async function run(req, res) {
     if (!localExecution) throw new HttpError(503, 'Code execution is disabled on this server.');
     const input = executionInput.parse(req.body);
     const problem = await Problem.findById(input.problemId);
     if (!problem) throw new HttpError(404, 'Problem not found.');
+    let attempt;
+    if (input.attemptId) {
+      attempt = await Attempt.findById(input.attemptId);
+      if (!attempt || attempt.userId !== req.userId || attempt.problemId !== input.problemId) throw new HttpError(403, 'Attempt does not belong to this account and problem.');
+    }
+    const activity = summarizeActivity(attempt, input.signals);
     const result = await execute(problem, input.code);
-    const submission = await create(Submission, { ...input, userId: req.userId, status: result.status, executionTime: result.executionTime });
-    res.json({ ...result, submissionId: submission.id });
+    const submission = await create(Submission, { ...input, activity, userId: req.userId, status: result.status, executionTime: result.executionTime });
+    res.json({ ...result, activity, submissionId: submission.id });
   }
   app.post('/api/code-execution/run', run);
   app.post('/api/submissions', run);

@@ -66,6 +66,18 @@ function FinalFeedback() {
         <main className="final-feedback-page"><div className="final-feedback-container">
             {practiceMode && <p role="status" className="practice-mode-notice">Practice mode · Your answers are saved. AI grading is not enabled.</p>}
             <FeedbackHeader practiceMode={practiceMode} />
+            <section className="ai-learning-feedback" aria-label="Attempt activity report">
+                <h2>Attempt activity</h2>
+                {report?.activity?.available ? <>
+                    <p>Server elapsed time: {report.activity.elapsedSeconds}s · Active editing: {report.activity.activeEditingSeconds}s · Edits: {report.activity.editEvents}</p>
+                    <p>Paste events: {report.activity.pasteEvents} · Pasted characters: {report.activity.pastedCharacters} · Largest insertion: {report.activity.largestInsertion} characters</p>
+                    <p>Tab switches: {report.activity.tabSwitches} · Focus losses: {report.activity.focusLosses} · Hidden time: {report.activity.hiddenSeconds}s</p>
+                    <p>{report.activity.flags.length ? 'Signals to review:' : 'No review flags observed. This does not verify authorship.'}</p>
+                    {!!report.activity.flags.length && <ul>{report.activity.flags.map(flag => <li key={flag}>{flag}</li>)}</ul>}
+                </> : <p>No activity data was recorded for this submission.</p>}
+                <p>{report?.activity?.interpretation}</p>
+                {report?.activitySummary && <><h3>AI activity summary</h3><p>{report.activitySummary}</p></>}
+            </section>
             {practiceMode ? (
                 <section className="ai-learning-feedback">
                     <h2>Practice completed</h2>

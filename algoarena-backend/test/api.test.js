@@ -35,12 +35,36 @@ test('registration returns a safe payload, hashes passwords, and uses a session'
 test('seeds complete problems once and never exposes hidden test cases', async () => {
   await seedProblems();
   const { body } = await request(app).get('/api/problems').expect(200);
-  assert.equal(body.length, 10);
+  assert.equal(body.length, 30);
   assert.equal(body[0].testCases, undefined);
   assert.equal(body[0].learning, undefined);
   assert.ok(body[0].examples.every(example => !example.hidden));
   await request(app).get('/api/problems/nope').expect(400);
   await request(app).get('/api/problems/999').expect(404);
+});
+test('guests can browse descriptions but cannot execute or submit code', async () => {
+  await request(app).get('/api/problems').expect(200);
+  await request(app).get('/api/problems/1').expect(200);
+  const beforeCount = await Submission.countDocuments();
+  await request(app).post('/api/code-execution/run').send({ problemId: 1, code, userId: user.userId }).expect(401);
+  await request(app).post('/api/submissions').send({ problemId: 1, code, userId: user.userId }).expect(401);
+  assert.equal(await Submission.countDocuments(), beforeCount);
+});
+test('attempt timing and client signals are saved, and attempts enforce ownership', async () => {
+  const attempt = await agent.post('/api/attempts').send({ problemId: 1 }).expect(201);
+  const signals = { activeEditingSeconds: 999, editEvents: 3, pasteEvents: 1, pastedCharacters: 130, largestInsertion: 130, tabSwitches: 1, focusLosses: 1, hiddenSeconds: 2 };
+  const run = await agent.post('/api/code-execution/run').send({ problemId: 1, code: 'function twoSum(){return []}', attemptId: attempt.body.attemptId, signals }).expect(200);
+  assert.equal(run.body.activity.available, true);
+  assert.equal(run.body.activity.pasteEvents, 1);
+  assert.ok(run.body.activity.activeEditingSeconds <= run.body.activity.elapsedSeconds);
+  assert.match(run.body.activity.interpretation, /neither prove copying/);
+  const stored = await Submission.findById(run.body.submissionId);
+  assert.equal(stored.activity.tabSwitches, 1);
+  const other = request.agent(app);
+  await other.post('/api/users/register').send({ name: 'Attempt Test', email: 'attempt@example.com', password: 'password123' }).expect(201);
+  await other.post('/api/code-execution/run').send({ problemId: 1, code, attemptId: attempt.body.attemptId, signals }).expect(403);
+  await agent.post('/api/code-execution/run').send({ problemId: 2, code, attemptId: attempt.body.attemptId, signals }).expect(403);
+  await agent.post('/api/code-execution/run').send({ problemId: 1, code, signals: { ...signals, pasteEvents: -1 } }).expect(400);
 });
 test('full practice journey saves answers, caches feedback, deduplicates quizzes and updates progress', async () => {
   const run = await agent.post('/api/code-execution/run').send({ problemId: 1, code, userId: 99999 }).expect(200);
@@ -67,7 +91,7 @@ test('full practice journey saves answers, caches feedback, deduplicates quizzes
   assert.deepEqual(cached.body, report.body);
   const dashboard = await agent.get(`/api/dashboard/user/${user.userId}`).expect(200);
   assert.equal(dashboard.body.solvedQuestions, 1);
-  assert.equal(dashboard.body.overallPercentage, 10);
+  assert.equal(dashboard.body.overallPercentage, 3.3);
   assert.equal(dashboard.body.recommendations[0].problems[0].problemId, 2);
   await agent.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);
   assert.equal((await agent.get(`/api/dashboard/user/${user.userId}`)).body.solvedQuestions, 1);
@@ -86,10 +110,10 @@ test('AI journey analyses the submitted code and grades all five answers once', 
   let analyzed = 0, graded = 0, reported = 0;
   const ai = {
     enabled: true,
-    analyze: async (_problem, actualCode) => { assert.equal(actualCode, code); analyzed++; return { approach: 'Brute Force', technique: 'Nested Loops', timeComplexity: 'O(n²)', spaceComplexity: 'O(1)', strengths: 'Checks pairs', improvementOpportunity: 'Avoid repeated lookups', optimalApproach: 'Hash Map', optimalTimeComplexity: 'O(n)', optimalSpaceComplexity: 'O(n)' }; },
+    analyze: async (_problem, actualCode, activity) => { assert.equal(activity.available, false); assert.equal(actualCode, code); analyzed++; return { approach: 'Brute Force', technique: 'Nested Loops', timeComplexity: 'O(n²)', spaceComplexity: 'O(1)', strengths: 'Checks pairs', improvementOpportunity: 'Avoid repeated lookups', optimalApproach: 'Hash Map', optimalTimeComplexity: 'O(n)', optimalSpaceComplexity: 'O(n)' }; },
     questions: async () => ['Explain your loops.', 'Why does it work?', 'What is the complexity?', 'Which edge cases matter?', 'How could you improve it?'],
     evaluate: async () => { graded++; return { understandingLevel: 'PARTIAL', feedback: 'Explain why the inner loop starts after the outer index.' }; },
-    report: async () => { reported++; return { overallUnderstanding: 'You understand pair comparisons.', whatYouUnderstand: ['Pair enumeration'], whatYouShouldImprove: ['Complexity reasoning'], keyTakeaway: 'Nested loops compare many pairs.', nextFocus: 'Hash Map' }; },
+    report: async (_problem, _code, _analysis, _evaluations, activity) => { assert.equal(activity.available, false); reported++; return { activitySummary: 'Activity was not recorded; authorship cannot be verified.', overallUnderstanding: 'You understand pair comparisons.', whatYouUnderstand: ['Pair enumeration'], whatYouShouldImprove: ['Complexity reasoning'], keyTakeaway: 'Nested loops compare many pairs.', nextFocus: 'Hash Map' }; },
   };
   const aiAgent = request.agent(createApp({ ai, localExecution: true }));
   await aiAgent.post('/api/users/login').send({ email: 'test@example.com', password: 'password123' }).expect(200);
@@ -99,6 +123,8 @@ test('AI journey analyses the submitted code and grades all five answers once', 
   for (const q of quiz.body) await aiAgent.post('/api/quiz-answers').send({ submissionId, questionId: q.id, answer: 'I test each pair.' }).expect(201);
   const [first, second] = await Promise.all([1,2].map(() => aiAgent.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200)));
   assert.equal(first.body.provider, 'gemini');
+  assert.equal(first.body.activity.available, false);
+  assert.match(first.body.activitySummary, /authorship cannot be verified/);
   assert.deepEqual(first.body, second.body);
   assert.equal(analyzed, 1); assert.equal(graded, 5); assert.equal(reported, 1);
   assert.equal(await Evaluation.countDocuments({ submissionId }), 5);

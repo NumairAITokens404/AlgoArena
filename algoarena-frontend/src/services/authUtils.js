@@ -62,3 +62,18 @@ export function getLoggedInUserId() {
         ? user.userId
         : null;
 }
+
+
+// Accept only same-origin return paths, including the selected problem's query.
+export function getAuthRedirect(search) {
+    const path = new URLSearchParams(search).get('redirect');
+    if (!path?.startsWith('/')) return '/';
+    try {
+        const destination = new URL(path, window.location.origin);
+        return destination.origin === window.location.origin
+            ? destination.pathname + destination.search + destination.hash
+            : '/';
+    } catch {
+        return '/';
+    }
+}

@@ -20,7 +20,7 @@ export function createLearning(ai) {
   }
   async function analysisFor(submission, problem) {
     if (!submission.analysis) {
-      submission.analysis = await ai.analyze(problem, submission.code);
+      submission.analysis = await ai.analyze(problem, submission.code, submission.activity);
       await submission.save();
     }
     return submission.analysis;
@@ -33,7 +33,7 @@ export function createLearning(ai) {
       let evaluation = await Evaluation.findOne({ answerId: answer.id });
       if (!evaluation) {
         const question = await QuizQuestion.findById(answer.questionId);
-        const result = await ai.evaluate(problem, submission.code, analysis, question.question, answer.answer);
+        const result = await ai.evaluate(problem, submission.code, analysis, question.question, answer.answer, submission.activity);
         evaluation = await create(Evaluation, { ...result, concept: problem.concept, answerId: answer.id, questionId: question.id, submissionId: submission.id, userId: submission.userId });
       }
       evaluations.push(evaluation);
@@ -47,7 +47,7 @@ export function createLearning(ai) {
       const existing = await QuizQuestion.find({ submissionId }).sort('questionNumber');
       if (existing.length) return existing;
       const provider = ai.enabled ? 'gemini' : 'practice';
-      const questions = ai.enabled ? await ai.questions(problem, submission.code, await analysisFor(submission, problem)) : practiceQuestions(problem);
+      const questions = ai.enabled ? await ai.questions(problem, submission.code, await analysisFor(submission, problem), submission.activity) : practiceQuestions(problem);
       // The unique index prevents duplicate question numbers.
       const created = [];
       for (let i = 0; i < questions.length; i++) {
@@ -71,7 +71,7 @@ export function createLearning(ai) {
       if (submission.quizProvider === 'gemini') {
         if (!ai.enabled) throw new HttpError(503, 'AI grading is unavailable. Restore the Gemini configuration and try again; your answers are saved.');
         const analysis = await analysisFor(submission, problem);
-        report = { submissionId, ...analysis, ...await ai.report(problem, submission.code, analysis, evaluations), provider: 'gemini' };
+        report = { submissionId, ...analysis, ...await ai.report(problem, submission.code, analysis, evaluations, submission.activity), provider: 'gemini' };
       } else {
         report = {
           submissionId, provider: 'practice', approach: 'Not assessed', timeComplexity: 'Not assessed', spaceComplexity: 'Not assessed',
@@ -82,6 +82,7 @@ export function createLearning(ai) {
           optimalApproach: 'Not assessed', optimalTimeComplexity: 'Not assessed', optimalSpaceComplexity: 'Not assessed',
         };
       }
+      report.activity = submission.activity || { available: false, interpretation: 'Activity was not recorded for this submission.' };
       report.feedback = JSON.stringify(report);
       await create(Feedback, { submissionId, report });
       return report;

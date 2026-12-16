@@ -1,5 +1,6 @@
+import { getAuthRedirect } from "../../services/authUtils";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { loginUser } from "../../services/userService";
 
@@ -8,6 +9,8 @@ import "./Login.css";
 function Login() {
 
     const navigate = useNavigate();
+    const location = useLocation();
+    const redirect = getAuthRedirect(location.search);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -45,7 +48,8 @@ function Login() {
                 String(user.userId)
             );
 
-            navigate("/");
+            window.dispatchEvent(new Event("authChanged"));
+            navigate(redirect, { replace: true });
 
         } catch (error) {
 
@@ -239,7 +243,7 @@ function Login() {
                     <button
                         type="button"
                         onClick={() =>
-                            navigate("/register")
+                            navigate(`/register?redirect=${encodeURIComponent(redirect)}`)
                         }
                     >
                         Create account

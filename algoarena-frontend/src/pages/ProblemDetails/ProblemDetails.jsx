@@ -1,7 +1,11 @@
+import useAttemptActivity from "../../hooks/useAttemptActivity";
+import { LockKeyhole } from "lucide-react";
+import useAuthSession from "../../hooks/useAuthSession";
 
 import { useEffect, useState } from "react";
 
 import {
+    Link,
     useNavigate,
     useParams
 } from "react-router-dom";
@@ -49,6 +53,10 @@ function ProblemDetails() {
     const navigate = useNavigate();
 
     const { id } = useParams();
+    const session = useAuthSession();
+    const canSolve = session.status === 'authenticated';
+    const tracking = useAttemptActivity(id, canSolve);
+    const loginUrl = `/login?redirect=${encodeURIComponent(`/problems/${id}`)}`;
 
 
     const [problem, setProblem] =
@@ -134,6 +142,7 @@ function ProblemDetails() {
      */
 
     const handleSubmit = async () => {
+        if (!canSolve) { navigate(loginUrl); return; }
 
         try {
 
@@ -145,7 +154,8 @@ function ProblemDetails() {
             const result =
                 await runCode(
                     id,
-                    code
+                    code,
+                    tracking.snapshot()
                 );
 
 
@@ -444,7 +454,7 @@ function ProblemDetails() {
 
                         <h1>
 
-                            Solve Problem
+                            {canSolve ? "Solve Problem" : "Problem Details"}
 
                         </h1>
 
@@ -474,7 +484,7 @@ function ProblemDetails() {
 
                     <div className="problem-details-right">
 
-                        <div className="code-workspace">
+                        {canSolve ? <div className="code-workspace">
 
 
                             <LanguageSelector
@@ -500,9 +510,8 @@ function ProblemDetails() {
                                     handleSubmit
                                 }
 
-                                running={
-                                    running
-                                }
+                                running={running}
+                                tracking={tracking}
 
                             />
 
@@ -516,8 +525,26 @@ function ProblemDetails() {
                             />
 
 
-                        </div>
-
+                        </div> : (
+                            <section className="problem-solve-gate" aria-live="polite">
+                                <LockKeyhole size={28} aria-hidden="true" />
+                                {session.status === 'checking' ? <p>Checking your login...</p> : session.status === 'error' ? (
+                                    <>
+                                        <h2>Unable to check your login</h2>
+                                        <p>You can keep reading the problem. Try again to unlock the editor.</p>
+                                        <button className="problem-login-button" onClick={session.retry}>Try again</button>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span className="problem-gate-label">READY TO SOLVE?</span>
+                                        <h2>Log in to start coding</h2>
+                                        <p>Explore the problem freely. Sign in to write your solution, run test cases, and save your progress.</p>
+                                        <Link className="problem-login-button" to={loginUrl}>Log in to solve <span aria-hidden="true">→</span></Link>
+                                        <Link className="problem-register-link" to={`/register?redirect=${encodeURIComponent(`/problems/${id}`)}`}>New here? Create an account</Link>
+                                    </>
+                                )}
+                            </section>
+                        )}
                     </div>
 
 
@@ -527,7 +554,7 @@ function ProblemDetails() {
 
 
             {
-                (
+                canSolve && (
                     running ||
                     executionResult
                 ) && (

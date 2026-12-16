@@ -43,7 +43,7 @@ function ProblemCard({ problem }) {
                         openProblem();
                     }}
                 >
-                    Solve →
+                    View Problem →
                 </button>
 
             </div>

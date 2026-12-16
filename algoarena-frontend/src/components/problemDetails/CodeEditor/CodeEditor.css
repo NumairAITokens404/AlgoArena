@@ -344,3 +344,5 @@
         justify-content: center;
     }
 }
+.attempt-activity { padding: 12px 18px; color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--border-blue); line-height: 1.6; }
+.attempt-activity p { margin: 6px 0; }

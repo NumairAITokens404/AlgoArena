@@ -18,7 +18,8 @@ export const Session = model('Session', {
   tokenHash: { type: String, required: true, unique: true }, userId: Number, expiresAt: Date,
 }, [[{ expiresAt: 1 }, { expireAfterSeconds: 0 }]]);
 export const Problem = model('Problem', { title: String, description: String, difficulty: String, concept: String, starterCode: String, functionName: String, testCases: [Schema.Types.Mixed], learning: Schema.Types.Mixed });
-export const Submission = model('Submission', { userId: { type: Number, index: true }, problemId: Number, code: String, language: String, status: String, executionTime: Number, analysis: Schema.Types.Mixed, quizProvider: String });
+export const Attempt = model('Attempt', { userId: Number, problemId: Number, startedAt: Date });
+export const Submission = model('Submission', { userId: { type: Number, index: true }, problemId: Number, code: String, language: String, status: String, executionTime: Number, activity: Schema.Types.Mixed, analysis: Schema.Types.Mixed, quizProvider: String });
 export const QuizQuestion = model('QuizQuestion', { submissionId: Number, problemId: Number, questionNumber: Number, question: String, provider: String }, [[{ submissionId: 1, questionNumber: 1 }, { unique: true }]]);
 export const QuizAnswer = model('QuizAnswer', { submissionId: Number, userId: Number, questionId: Number, answer: String }, [[{ submissionId: 1, questionId: 1 }, { unique: true }]]);
 export const Evaluation = model('Evaluation', { answerId: { type: Number, unique: true }, questionId: Number, submissionId: Number, userId: Number, understandingLevel: String, concept: String, feedback: String });
@@ -28,5 +29,5 @@ export async function create(Model, fields) {
   return Model.create({ ...fields, _id: sequence.value });
 }
 export async function initializeModels() {
-  await Promise.all([User, Session, Problem, Submission, QuizQuestion, QuizAnswer, Evaluation, Feedback].map(Model => Model.init()));
+  await Promise.all([User, Session, Problem, Attempt, Submission, QuizQuestion, QuizAnswer, Evaluation, Feedback].map(Model => Model.init()));
 }

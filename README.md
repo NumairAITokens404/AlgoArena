@@ -25,7 +25,7 @@ For Gemini analysis, questions, answer evaluation, and personalized feedback, cr
 
 ```dotenv
 GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Restart the backend after changing configuration. Choose a model available to your account if the default is unavailable. Quizzes retain the mode in which they were created; submit a new solution to begin an AI quiz after enabling Gemini. Provider failures preserve saved work and return a retryable error. No Hindsight setup is required yet.
@@ -49,7 +49,7 @@ algoarena-backend/server/
   auth.js                   HttpOnly session cookies
   database.js               Configured or managed local MongoDB
   models.js                 Mongoose models and numeric API IDs
-  data/problems.js          Ten seeded JavaScript problems and test cases
+  data/problems.js          Thirty seeded JavaScript problems and test cases
   services/ai.js            Gemini structured outputs and practice questions
   services/learning.js      Quiz generation, evaluation and cached reports
   services/execution.js     Bounded JavaScript child-process execution
@@ -75,3 +75,13 @@ docker build -f algoarena-backend/Dockerfile -t algoarena .
 ```
 
 The container requires an external MongoDB URI. Gemini is optional. It disables local code execution by default.
+
+
+## Attempt activity
+
+The bank contains 30 executable problems. Solving starts a server-timestamped attempt. The editor openly tracks editing events, paste counts/character totals, page-hidden events, focus losses and durations. Active editing approximates focused time within 15 seconds of the last edit. It is not a keystroke log and clipboard contents are not retained. Reloading starts a new attempt; failed runs keep the same attempt until the page is left. Submission activity is a snapshot, so quiz-time tab changes are not included.
+
+A submission under 30 seconds, a paste, large insertion or focus change is a review signal, never a cheating verdict. Browser counts can be manipulated and do not capture other devices or external browsing destinations. Time spent waiting does not verify authorship. Reports always state these limits; Gemini receives the activity context during code analysis, question generation, answer evaluation and the final report. Conceptual grades must depend on answer quality, not activity flags. Earlier submissions without activity remain explicitly untracked. Hindsight is still deferred.
+
+
+For an opt-in end-to-end Gemini check, run `npm run test:gemini`. It uses your configured API quota, synthetic code/answers and a disposable MongoDB, then saves the report under ignored `.cache/gemini-smoke-report.json`. The normal test suite makes no live Gemini calls. Temporary provider errors receive up to three attempts; failed grading preserves previously saved answers and evaluations.
