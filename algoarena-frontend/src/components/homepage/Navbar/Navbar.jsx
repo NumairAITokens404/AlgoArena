@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import logoMark from '../../../assets/algoarena-logo.svg';
 import API_URL, { apiFetch } from '../../../config/api';
 import { getLoggedInUser } from '../../../services/authUtils';
@@ -8,6 +8,7 @@ import BubbleMenu from '../../navigation/BubbleMenu/BubbleMenu';
 import './Navbar.css';
 
 export default function Navbar() {
+    const navigate = useNavigate();
     const [authUser, setAuthUser] = useState(getLoggedInUser);
     const [isAuthOpen, setIsAuthOpen] = useState(false);
     const [error, setError] = useState('');
@@ -31,6 +32,7 @@ export default function Navbar() {
             localStorage.removeItem('userId');
             window.dispatchEvent(new Event('authChanged'));
             setError('');
+            navigate('/', { replace: true });
         } catch { setError('Unable to log out. Please try again.'); }
     }
     const items = [
