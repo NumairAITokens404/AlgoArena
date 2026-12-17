@@ -11,6 +11,18 @@ import { createApp } from '../algoarena-backend/server/app.js';
 
 if (!config.geminiKey || config.geminiKey.includes('PASTE_YOUR')) throw new Error('Configure the private backend .env first.');
 let database;
+async function providerRequest(label, requestFactory) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await requestFactory();
+    if (response.status === 200) return response;
+    if (![429, 502, 503, 504].includes(response.status) || attempt === 2) {
+      assert.equal(response.status, 200, `${label}: HTTP ${response.status}; ${response.body?.message || 'request failed'}`);
+    }
+    const delay = 5000 * 2 ** attempt;
+    console.log(`${label}: provider temporarily unavailable; retrying the saved stage in ${delay / 1000}s…`);
+    await new Promise(resolve => setTimeout(resolve, delay));
+  }
+}
 try {
   database = await MongoMemoryServer.create({ binary: { downloadDir: config.mongoCachePath } });
   await mongoose.connect(database.getUri('algoarena-live-smoke'));
@@ -31,7 +43,7 @@ try {
   assert.equal(run.body.status, 'ACCEPTED');
   const submissionId = run.body.submissionId;
   console.log('Code accepted. Generating five live Gemini questions…');
-  const quiz = await user.post('/api/quiz-questions/generate').send({ submissionId, problemId: 1 }).expect(200);
+  const quiz = await providerRequest('Question generation', () => user.post('/api/quiz-questions/generate').send({ submissionId, problemId: 1 }));
   assert.equal(quiz.body.length, 5);
   const explanations = [
     'I scan the array left to right and store earlier values and their indices in a Map. At each index I look up target minus the current value. A match gives two distinct indices because I look up before inserting.',
@@ -42,7 +54,7 @@ try {
   ];
   for (let i = 0; i < quiz.body.length; i++) await user.post('/api/quiz-answers').send({ submissionId, questionId: quiz.body[i].id, answer: explanations[i] }).expect(201);
   console.log('Answers saved. Evaluating them and generating the live Gemini summary…');
-  const response = await user.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
+  const response = await providerRequest('Answer grading and report', () => user.get(`/api/evaluations/submission/${submissionId}/final-feedback`));
   const report = response.body;
   await mkdir(new URL('../.cache/', import.meta.url), { recursive: true });
   await writeFile(new URL('../.cache/gemini-smoke-report.json', import.meta.url), JSON.stringify({model:config.geminiModel, language, report},null,2));
@@ -58,7 +70,7 @@ try {
   const cached = await user.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
   assert.deepEqual(cached.body, report);
   await mkdir(new URL('../.cache/', import.meta.url), { recursive: true });
-  await writeFile(new URL('../.cache/gemini-smoke-report.json', import.meta.url), JSON.stringify({ model: config.geminiModel, questions: quiz.body, evaluations: evaluations.body, report }, null, 2));
+  await writeFile(new URL('../.cache/gemini-smoke-report.json', import.meta.url), JSON.stringify({ model: config.geminiModel, language, questions: quiz.body, evaluations: evaluations.body, report }, null, 2));
   console.log(JSON.stringify({ passed: true, model: config.geminiModel, language, evaluatedAnswers: evaluations.body.length, approach: report.approach, activitySummary: report.activitySummary }));
 } catch (error) {
   console.error('Live Gemini smoke test failed:', error.status || error.name, String(error.message).slice(0,1000));

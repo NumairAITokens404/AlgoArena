@@ -146,3 +146,32 @@ test('public templates and Python submissions use the selected language end to e
   assert.equal(saved.language,'Python'); assert.equal(saved.activity.tabSwitches,2);
   await agent.post('/api/code-execution/run').send({problemId:1,language:'Ruby',code:'something'}).expect(400);
 });
+
+test('a temporary grading failure resumes saved evaluations without repeating completed work', async () => {
+  let analyzed = 0, gradingCalls = 0, reported = 0;
+  const ai = {
+    enabled: true,
+    analyze: async () => { analyzed++; return { approach: 'Pair comparisons', timeComplexity: 'O(n²)', spaceComplexity: 'O(1)' }; },
+    questions: async () => ['Approach?', 'Correctness?', 'Complexity?', 'Edge cases?', 'Improvement?'],
+    evaluate: async () => {
+      gradingCalls++;
+      if (gradingCalls === 3) throw Object.assign(new Error('Synthetic temporary provider outage'), { status: 503 });
+      return { understandingLevel: 'GOOD', feedback: 'The explanation is consistent with the code.' };
+    },
+    report: async () => { reported++; return { overallUnderstanding: 'You understand the implementation.', activitySummary: 'No activity recorded; authorship cannot be verified.' }; },
+  };
+  const client = request.agent(createApp({ ai, localExecution: true }));
+  await client.post('/api/users/login').send({ email: 'test@example.com', password: 'password123' }).expect(200);
+  const run = await client.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);
+  const submissionId = run.body.submissionId;
+  const quiz = await client.post('/api/quiz-questions/generate').send({ submissionId }).expect(200);
+  for (const question of quiz.body) await client.post('/api/quiz-answers').send({ submissionId, questionId: question.id, answer: 'I compare each pair of distinct indices.' }).expect(201);
+  await client.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(503);
+  assert.equal(await Evaluation.countDocuments({ submissionId }), 2);
+  const response = await client.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
+  assert.equal(response.body.provider, 'gemini');
+  assert.equal(await Evaluation.countDocuments({ submissionId }), 5);
+  assert.equal(gradingCalls, 6); assert.equal(analyzed, 1); assert.equal(reported, 1);
+  await client.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
+  assert.equal(gradingCalls, 6); assert.equal(reported, 1);
+});

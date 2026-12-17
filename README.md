@@ -84,7 +84,7 @@ The bank contains 30 executable problems. Solving starts a server-timestamped at
 A submission under 30 seconds, a paste, large insertion or focus change is a review signal, never a cheating verdict. Browser counts can be manipulated and do not capture other devices or external browsing destinations. Time spent waiting does not verify authorship. Reports always state these limits; Gemini receives the activity context during code analysis, question generation, answer evaluation and the final report. Conceptual grades must depend on answer quality, not activity flags. Earlier submissions without activity remain explicitly untracked. Hindsight is still deferred.
 
 
-For an opt-in end-to-end Gemini check, run `npm run test:gemini`. It uses your configured API quota, synthetic code/answers and a disposable MongoDB, then saves the report under ignored `.cache/gemini-smoke-report.json`. The normal test suite makes no live Gemini calls. Temporary provider errors receive up to three attempts; failed grading preserves previously saved answers and evaluations.
+For an opt-in end-to-end Gemini check, run `npm run test:gemini`. It uses your configured API quota, synthetic code/answers and a disposable MongoDB, then saves the report under ignored `.cache/gemini-smoke-report.json`. Transient provider failures retry the saved API stage with backoff, reusing already-completed grading. The normal test suite makes no live Gemini calls. Temporary provider errors receive up to three attempts; failed grading preserves previously saved answers and evaluations.
 
 
 ## Visual theme

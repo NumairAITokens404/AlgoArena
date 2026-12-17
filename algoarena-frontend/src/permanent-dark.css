@@ -140,3 +140,9 @@ input::placeholder,textarea::placeholder { color: #a2acba; }
 .app-content .execution-modal :is(h2,p,span,small,strong) { color: #000000; }
 .execution-modal .execution-modal-close { color: #000000; }
 .execution-modal .execution-primary-button,.execution-modal .execution-primary-button span { background: #087b59; color: #ffffff; }
+/* Review badges live on white cards, so every state uses a pale surface. */
+.app-content .attempt-sheet .attempt-state,
+.app-content .attempt-sheet .review-pending { background: #efede7; color: #000000; }
+.app-content .attempt-sheet .attempt-state.has-warnings,
+.app-content .attempt-sheet .review-warning { background: #f9e9c9; color: #000000; }
+.app-content .attempt-sheet .attempt-state.complete { background: #d0f1e1; color: #000000; }
