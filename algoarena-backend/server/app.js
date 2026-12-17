@@ -12,6 +12,7 @@ import { issueSession, requireUser, logout } from './auth.js';
 import { HttpError, positiveId } from './errors.js';
 import { publicProblem } from './data/problems.js';
 import { createAi } from './services/ai.js';
+import { languages } from './services/languages.js';
 import { execute } from './services/execution.js';
 import { createLearning } from './services/learning.js';
 import { dashboard, understandingSummary } from './services/dashboard.js';
@@ -28,7 +29,7 @@ const signalsSchema = z.object({
   focusLosses: z.number().int().min(0).max(1000000),
   hiddenSeconds: z.number().int().min(0).max(604800),
 });
-const executionInput = z.object({ problemId: z.coerce.number().int().positive(), code: z.string().trim().min(1).max(50000), language: z.literal('JavaScript').default('JavaScript'), attemptId: z.number().int().positive().optional(), signals: signalsSchema.optional() });
+const executionInput = z.object({ problemId: z.coerce.number().int().positive(), code: z.string().trim().min(1).max(50000), language: z.enum(languages).default('JavaScript'), attemptId: z.number().int().positive().optional(), signals: signalsSchema.optional() });
 const quizInput = z.object({ submissionId: z.coerce.number().int().positive(), problemId: z.coerce.number().int().positive().optional() });
 const answerInput = z.object({ questionId: z.coerce.number().int().positive(), submissionId: z.coerce.number().int().positive(), answer: z.string().trim().min(1).max(10000) });
 
@@ -117,7 +118,7 @@ export function createApp({ ai = createAi(), localExecution = config.localExecut
       if (!attempt || attempt.userId !== req.userId || attempt.problemId !== input.problemId) throw new HttpError(403, 'Attempt does not belong to this account and problem.');
     }
     const activity = summarizeActivity(attempt, input.signals);
-    const result = await execute(problem, input.code);
+    const result = await execute(problem, input.code, input.language);
     const submission = await create(Submission, { ...input, activity, userId: req.userId, status: result.status, executionTime: result.executionTime });
     res.json({ ...result, activity, submissionId: submission.id });
   }

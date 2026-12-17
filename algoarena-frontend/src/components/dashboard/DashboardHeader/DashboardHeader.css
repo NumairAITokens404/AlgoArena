@@ -19,9 +19,9 @@
             rgba(47, 145, 255, 0.16),
             transparent 35%
         ),
-        #081a30;
+        #101216;
 
-    border: 1px solid #164775;
+    border: 1px solid #3a414d;
 
     border-radius: 22px;
 
@@ -72,7 +72,7 @@
 
     letter-spacing: 2.5px;
 
-    color: #3195ff;
+    color: #7ddbb2;
 }
 
 .dashboard-header h1 {
@@ -84,7 +84,7 @@
 
     font-weight: 750;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 }
 
 .dashboard-header p {
@@ -95,7 +95,7 @@
     font-size: 19px;
     line-height: 1.7;
 
-    color: #a9bfd8;
+    color: #7ddbb2;
 }
 .dashboard-header span {
     max-width: 640px;
@@ -105,7 +105,7 @@
     font-size: 16px;
     line-height: 1.7;
 
-    color: #0e5cb5;
+    color: #b5bcc8;
 }
 
 
@@ -127,7 +127,7 @@
 
     border-radius: 999px;
 
-    color: #8fc5ff;
+    color: #7ddbb2;
 
     font-size: 10px;
     font-weight: 700;

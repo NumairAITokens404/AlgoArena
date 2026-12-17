@@ -1,42 +1,36 @@
 :root {
-    /* =================================
-       BLUE THEME
-    ================================= */
-
-    --navy-dark: #061426;
-    --navy: #081d36;
-    --navy-light: #0d2f56;
-    --navy-card: #092443;
-
-    --blue: #2f8cff;
-    --blue-bright: #55a8ff;
-    --blue-soft: #9ccbff;
-
-    --white: #f5f9ff;
-    --text-primary: #edf5ff;
-    --text-secondary: #a8b8cc;
-    --text-muted: #71859e;
-
-    --border-blue: #174576;
-    --border-soft: rgba(47, 140, 255, 0.25);
-
-    --success: #55c7a5;
-    --warning: #e2b866;
-
-    --shadow-blue: rgba(15, 103, 210, 0.18);
-
-
-    /* =================================
-       GLOBAL TYPOGRAPHY
-    ================================= */
-
+    color-scheme: light;
+    --paper: #fbf9f4;
+    --surface: #fefdfb;
+    --ink: #101b2b;
+    --muted: #5b6472;
+    --line: #e2ded5;
+    --mint: #d0f1e1;
+    --green: #089868;
+    --font-sans: 'Geist Variable', sans-serif;
+    --font-mono: 'Geist Mono Variable', monospace;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --navy-dark: var(--paper);
+    --navy: var(--paper);
+    --navy-light: #f1eee7;
+    --navy-card: var(--surface);
+    --blue: #14243c;
+    --blue-bright: var(--green);
+    --blue-soft: #476256;
+    --white: var(--ink);
+    --text-primary: var(--ink);
+    --text-secondary: var(--muted);
+    --text-muted: #7b8187;
+    --border-blue: var(--line);
+    --border-soft: var(--line);
+    --success: var(--green);
+    --warning: #a56b18;
+    --shadow-blue: #101b2b0a;
     --font-body: 16px;
     --font-body-small: 14px;
-
     --font-page-title: 44px;
     --font-section-title: 30px;
     --font-card-title: 20px;
-
     --line-body: 1.7;
     --line-heading: 1.2;
 }
@@ -59,10 +53,7 @@ html {
 body {
     margin: 0;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: var(--font-sans);
 
     background-color: var(--navy-dark);
 

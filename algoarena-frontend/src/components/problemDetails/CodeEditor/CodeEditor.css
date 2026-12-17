@@ -38,7 +38,7 @@
 }
 
 .code-editor-label {
-    color: #7890aa;
+    color: #7ddbb2;
 
     font-size: 11px;
 
@@ -52,7 +52,7 @@
 
     border-radius: 5px;
 
-    background-color: rgba(47, 140, 255, 0.12);
+    background-color: rgba(20, 36, 60, 0.12);
 
     color: var(--blue-bright);
 
@@ -83,7 +83,7 @@
 
     min-height: 530px;
 
-    background-color: #061426;
+    background-color: #101216;
 
     overflow: hidden;
 }
@@ -110,9 +110,9 @@
 
     border-right: 1px solid rgba(23, 69, 118, 0.55);
 
-    background-color: #061426;
+    background-color: #101216;
 
-    color: #49617c;
+    color: #b5bcc8;
 
     font-family:
         "Cascadia Code",
@@ -157,9 +157,9 @@
 
     overflow: auto;
 
-    background-color: #061426;
+    background-color: #101216;
 
-    color: #f3f7ff;
+    color: #f4f4f5;
 
     font-family:
         "Cascadia Code",
@@ -181,7 +181,7 @@
 }
 
 .code-input::placeholder {
-    color: #506781;
+    color: #b5bcc8;
 
     opacity: 1;
 
@@ -200,17 +200,17 @@
 }
 
 .code-input::-webkit-scrollbar-track {
-    background: #061426;
+    background: #101216;
 }
 
 .code-input::-webkit-scrollbar-thumb {
-    background: #193858;
+    background: #222832;
 
     border-radius: 10px;
 }
 
 .code-input::-webkit-scrollbar-thumb:hover {
-    background: #24527d;
+    background: #14243c;
 }
 
 
@@ -264,7 +264,7 @@
 
     background-color: var(--blue);
 
-    color: white;
+    color: #fcfaf6;
 
     font-size: 13px;
 
@@ -288,7 +288,7 @@
     transform: translateY(-1px);
 
     box-shadow:
-        0 6px 20px rgba(47, 140, 255, 0.22);
+        0 6px 20px rgba(20, 36, 60, 0.22);
 }
 
 

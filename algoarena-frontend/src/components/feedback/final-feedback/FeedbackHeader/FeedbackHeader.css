@@ -21,12 +21,12 @@
         ),
         linear-gradient(
             135deg,
-            #0b2b4f 0%,
-            #071b32 55%,
-            #061426 100%
+            #222832 0%,
+            #101216 55%,
+            #101216 100%
         );
 
-    border: 1px solid #174e80;
+    border: 1px solid #3a414d;
     border-radius: 20px;
 
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
@@ -80,7 +80,7 @@
     padding: 10px 16px;
     margin-bottom: 24px;
 
-    color: #82bdff;
+    color: #7ddbb2;
     background: rgba(43, 126, 207, 0.14);
 
     border: 1px solid rgba(77, 162, 255, 0.35);
@@ -93,7 +93,7 @@
 }
 
 .feedback-header-badge-icon {
-    color: #65b2ff;
+    color: #7ddbb2;
     font-size: 17px;
     line-height: 1;
 }
@@ -105,7 +105,7 @@
 .feedback-header-title {
     margin: 0 0 18px;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 
     font-size: clamp(32px, 4vw, 46px);
     font-weight: 800;
@@ -123,7 +123,7 @@
     max-width: 850px;
     margin: 0;
 
-    color: #a9c2df;
+    color: #7ddbb2;
 
     font-size: 17px;
     font-weight: 400;

@@ -31,11 +31,11 @@
     background:
         linear-gradient(
             145deg,
-            #0c2d53,
-            #0a2748
+            #222832,
+            #222832
         );
 
-    border: 1px solid #174e80;
+    border: 1px solid #3a414d;
 
     border-radius: 19px;
 
@@ -51,7 +51,7 @@
 .concept-progress-card:hover {
     transform: translateY(-3px);
 
-    border-color: #28699f;
+    border-color: #3a414d;
 
     box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.3);
@@ -88,7 +88,7 @@
 
     border: 1px solid rgba(47, 145, 255, 0.2);
 
-    color: #6eb5ff;
+    color: #7ddbb2;
 
     font-size: 11px;
 
@@ -100,7 +100,7 @@
 
     font-weight: 700;
 
-    color: #5eaeff;
+    color: #7ddbb2;
 }
 
 
@@ -115,7 +115,7 @@
 
     font-weight: 700;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 }
 
 .concept-progress-card > p {
@@ -123,7 +123,7 @@
 
     font-size: 13px;
 
-    color: #89a5c1;
+    color: #7ddbb2;
 }
 
 
@@ -140,7 +140,7 @@
 
     border-radius: 20px;
 
-    background: #163b5e;
+    background: #222832;
 }
 
 .concept-progress-fill {
@@ -151,8 +151,8 @@
     background:
         linear-gradient(
             90deg,
-            #2388f5,
-            #399cff
+            #14243c,
+            #14243c
         );
 
     box-shadow:
@@ -179,13 +179,13 @@
 .concept-progress-footer span {
     font-size: 11px;
 
-    color: #6f8ca9;
+    color: #b5bcc8;
 }
 
 .concept-progress-footer strong {
     font-size: 12px;
 
-    color: #8fc5ff;
+    color: #7ddbb2;
 }
 
 
@@ -198,9 +198,9 @@
 
     text-align: center;
 
-    background: #0c2d53;
+    background: #222832;
 
-    border: 1px solid #174e80;
+    border: 1px solid #3a414d;
 
     border-radius: 20px;
 }
@@ -208,14 +208,14 @@
 .concept-progress-empty h3 {
     margin: 0 0 8px;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
     font-size:30px;
 }
 
 .concept-progress-empty p {
     margin: 0;
 
-    color: #8da6c0;
+    color: #7ddbb2;
 
     font-size: 19px;
 }

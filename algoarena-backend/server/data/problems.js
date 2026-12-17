@@ -1,3 +1,4 @@
+import { starterCodes, languages } from '../services/languages.js';
 import { Problem } from '../models.js';
 const test = (args, expected, hidden = false) => ({ args, expected, hidden });
 const definitions = [
@@ -113,5 +114,5 @@ export async function seedProblems() {
 export function publicProblem(problem) {
   const value = problem.toJSON ? problem.toJSON() : { ...problem, id: problem._id };
   const { testCases, learning, _id, ...safe } = value;
-  return { ...safe, examples: testCases.filter(t => !t.hidden) };
+  return { ...safe, languages, starterCodes: starterCodes(value), examples: testCases.filter(t => !t.hidden) };
 }

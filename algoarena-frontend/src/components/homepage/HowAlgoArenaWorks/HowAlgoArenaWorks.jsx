@@ -3,28 +3,24 @@ import "./HowAlgoArenaWorks.css";
 function HowAlgoArenaWorks() {
     const steps = [
         {
-            number: "01",
             title: "Choose a Problem",
             description:
                 "Pick a coding challenge based on your difficulty level and target concept.",
             icon: "◇"
         },
         {
-            number: "02",
             title: "Write & Run Code",
             description:
                 "Build your solution, run it against test cases, and improve your approach.",
             icon: "</>"
         },
         {
-            number: "03",
             title: "Prove Your Understanding",
             description:
                 "Answer AI-generated questions about your solution and approach.",
             icon: "?"
         },
         {
-            number: "04",
             title: "See Your Growth",
             description:
                 "Get personalized feedback and track concept-level progress.",
@@ -67,12 +63,8 @@ function HowAlgoArenaWorks() {
                     {steps.map((step) => (
                         <article
                             className="how-step"
-                            key={step.number}
+                            key={step.title}
                         >
-
-                            <div className="step-number">
-                                {step.number}
-                            </div>
 
                             <div className="step-icon">
                                 {step.icon}

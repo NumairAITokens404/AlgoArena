@@ -2,7 +2,7 @@ import useAttemptActivity from "../../hooks/useAttemptActivity";
 import { LockKeyhole } from "lucide-react";
 import useAuthSession from "../../hooks/useAuthSession";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
     Link,
@@ -68,6 +68,7 @@ function ProblemDetails() {
     const [error, setError] =
         useState("");
 
+    const drafts = useRef({});
     const [language, setLanguage] =
         useState("JavaScript");
 
@@ -103,6 +104,8 @@ function ProblemDetails() {
                     await getProblemById(id);
 
                 setProblem(data);
+                drafts.current = {};
+                setLanguage("JavaScript");
 
                 setCode(
                     data.starterCode || ""
@@ -141,6 +144,12 @@ function ProblemDetails() {
      * ==========================================
      */
 
+    const changeLanguage = next => {
+        drafts.current[language] = code;
+        setCode(drafts.current[next] ?? problem.starterCodes?.[next] ?? "");
+        setLanguage(next);
+        setExecutionResult(null);
+    };
     const handleSubmit = async () => {
         if (!canSolve) { navigate(loginUrl); return; }
 
@@ -155,7 +164,8 @@ function ProblemDetails() {
                 await runCode(
                     id,
                     code,
-                    tracking.snapshot()
+                    tracking.snapshot(),
+                    language
                 );
 
 
@@ -490,9 +500,11 @@ function ProblemDetails() {
                             <LanguageSelector
 
                                 language={language}
+                                languages={problem.languages}
+                                disabled={running}
 
                                 setLanguage={
-                                    setLanguage
+                                    changeLanguage
                                 }
 
                             />

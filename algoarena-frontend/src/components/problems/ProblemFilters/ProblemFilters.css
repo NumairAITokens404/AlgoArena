@@ -62,14 +62,14 @@
 }
 
 .search-wrapper input::placeholder {
-    color: #5d7188;
+    color: #b5bcc8;
 }
 
 .search-wrapper input:focus {
-    border-color: rgba(47, 140, 255, 0.65);
+    border-color: rgba(20, 36, 60, 0.65);
 
     box-shadow:
-        0 0 0 3px rgba(47, 140, 255, 0.08);
+        0 0 0 3px rgba(20, 36, 60, 0.08);
 }
 
 .search-icon {
@@ -160,7 +160,7 @@
 
 .custom-filter-button:hover,
 .custom-filter-button.open {
-    border-color: rgba(47, 140, 255, 0.65);
+    border-color: rgba(20, 36, 60, 0.65);
 
     color: var(--white);
 
@@ -210,7 +210,7 @@
 
     box-shadow:
         0 15px 35px rgba(0, 0, 0, 0.45),
-        0 0 20px rgba(47, 140, 255, 0.08);
+        0 0 20px rgba(20, 36, 60, 0.08);
 
     z-index: 100;
 }
@@ -249,13 +249,13 @@
 }
 
 .custom-filter-option:hover {
-    background-color: rgba(47, 140, 255, 0.10);
+    background-color: rgba(20, 36, 60, 0.10);
 
     color: var(--white);
 }
 
 .custom-filter-option.selected {
-    background-color: rgba(47, 140, 255, 0.18);
+    background-color: rgba(20, 36, 60, 0.18);
 
     color: var(--blue-bright);
 }

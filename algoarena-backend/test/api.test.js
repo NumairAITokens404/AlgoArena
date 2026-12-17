@@ -133,3 +133,16 @@ test('logout invalidates the session', async () => {
   await agent.post('/api/users/logout').expect(200);
   await agent.get('/api/users/me').expect(401);
 });
+
+test('public templates and Python submissions use the selected language end to end', {skip:process.platform!=='darwin'}, async()=>{
+  await agent.post('/api/users/login').send({email:'test@example.com',password:'password123'}).expect(200);
+  const problem=await request(app).get('/api/problems/1').expect(200);
+  assert.deepEqual(problem.body.languages,['JavaScript','Python','C++']);
+  assert.match(problem.body.starterCodes.Python,/def twoSum/);
+  const attempt=await agent.post('/api/attempts').send({problemId:1}).expect(201);
+  const result=await agent.post('/api/code-execution/run').send({problemId:1,language:'Python',attemptId:attempt.body.attemptId,code:'def twoSum(nums,target):\n    return next([i,j] for i in range(len(nums)) for j in range(i+1,len(nums)) if nums[i]+nums[j]==target)',signals:{activeEditingSeconds:0,editEvents:1,pasteEvents:0,pastedCharacters:0,largestInsertion:1,tabSwitches:2,focusLosses:2,hiddenSeconds:0}}).expect(200);
+  assert.equal(result.body.status,'ACCEPTED');
+  const saved=await Submission.findById(result.body.submissionId);
+  assert.equal(saved.language,'Python'); assert.equal(saved.activity.tabSwitches,2);
+  await agent.post('/api/code-execution/run').send({problemId:1,language:'Ruby',code:'something'}).expect(400);
+});

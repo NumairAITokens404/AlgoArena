@@ -1,3 +1,4 @@
+import { nativeExecute } from './native-execution.js';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -5,12 +6,12 @@ import { performance } from 'node:perf_hooks';
 import { HttpError } from '../errors.js';
 const runner = fileURLToPath(new URL('./runner.cjs', import.meta.url));
 let activeRuns = 0;
-export async function execute(problem, code) {
+export async function execute(problem, code, language = 'JavaScript') {
   if (activeRuns >= 2) throw new HttpError(429, 'The runner is busy. Please try again shortly.');
   activeRuns++;
   const start = performance.now();
   try {
-    const result = await new Promise((resolve, reject) => {
+    const result = language !== 'JavaScript' ? await nativeExecute(problem, code, language) : await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, ['--permission', `--allow-fs-read=${runner}`, '--max-old-space-size=64', runner], {
         env: {}, stdio: ['pipe', 'pipe', 'pipe'], cwd: fileURLToPath(new URL('.', import.meta.url)),
       });

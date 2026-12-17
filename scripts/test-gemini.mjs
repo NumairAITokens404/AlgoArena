@@ -20,9 +20,11 @@ try {
   const user = request.agent(app);
   await user.post('/api/users/register').send({ name: 'Synthetic Smoke Test', email: 'smoke@example.com', password: 'TemporarySmoke123!' }).expect(201);
   const attempt = await user.post('/api/attempts').send({ problemId: 1 }).expect(201);
+  const language = process.argv.includes('--python') ? 'Python' : 'JavaScript';
+  const pythonCode = 'def twoSum(nums,target):\n    seen={}\n    for i,n in enumerate(nums):\n        if target-n in seen: return [seen[target-n],i]\n        seen[n]=i';
   const run = await user.post('/api/code-execution/run').send({
-    problemId: 1,
-    code: 'function twoSum(nums,target){const seen=new Map();for(let i=0;i<nums.length;i++){const other=target-nums[i];if(seen.has(other))return [seen.get(other),i];seen.set(nums[i],i);}}',
+    problemId: 1, language,
+    code: language === 'Python' ? pythonCode : 'function twoSum(nums,target){const seen=new Map();for(let i=0;i<nums.length;i++){const other=target-nums[i];if(seen.has(other))return [seen.get(other),i];seen.set(nums[i],i);}}',
     attemptId: attempt.body.attemptId,
     signals: { activeEditingSeconds: 1, editEvents: 4, pasteEvents: 1, pastedCharacters: 170, largestInsertion: 170, tabSwitches: 2, focusLosses: 2, hiddenSeconds: 1 },
   }).expect(200);
@@ -42,10 +44,14 @@ try {
   console.log('Answers saved. Evaluating them and generating the live Gemini summary…');
   const response = await user.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
   const report = response.body;
+  await mkdir(new URL('../.cache/', import.meta.url), { recursive: true });
+  await writeFile(new URL('../.cache/gemini-smoke-report.json', import.meta.url), JSON.stringify({model:config.geminiModel, language, report},null,2));
   assert.equal(report.provider, 'gemini');
   assert.ok(report.activitySummary?.length > 20);
   assert.equal(report.activity.pasteEvents, 1);
   assert.equal(report.activity.tabSwitches, 2);
+  assert.equal(typeof report.activity.elapsedSeconds, 'number');
+  assert.match(report.activitySummary, /tab|switch|focus|hidden/i);
   assert.ok(report.overallUnderstanding);
   const evaluations = await user.get(`/api/evaluations/submission/${submissionId}`).expect(200);
   assert.equal(evaluations.body.length, 5);
@@ -53,9 +59,9 @@ try {
   assert.deepEqual(cached.body, report);
   await mkdir(new URL('../.cache/', import.meta.url), { recursive: true });
   await writeFile(new URL('../.cache/gemini-smoke-report.json', import.meta.url), JSON.stringify({ model: config.geminiModel, questions: quiz.body, evaluations: evaluations.body, report }, null, 2));
-  console.log(JSON.stringify({ passed: true, model: config.geminiModel, evaluatedAnswers: evaluations.body.length, approach: report.approach, activitySummary: report.activitySummary }));
+  console.log(JSON.stringify({ passed: true, model: config.geminiModel, language, evaluatedAnswers: evaluations.body.length, approach: report.approach, activitySummary: report.activitySummary }));
 } catch (error) {
-  console.error('Live Gemini smoke test failed:', error.status || error.name);
+  console.error('Live Gemini smoke test failed:', error.status || error.name, String(error.message).slice(0,1000));
   process.exitCode = 1;
 } finally {
   await mongoose.disconnect();

@@ -13,11 +13,11 @@
     background:
         linear-gradient(
             135deg,
-            #0d213b,
-            #102d4f
+            #222832,
+            #222832
         );
 
-    border: 1px solid #1e4d7a;
+    border: 1px solid #3a414d;
     border-radius: 20px;
 
     display: flex;
@@ -45,7 +45,7 @@
 
     margin-bottom: 10px;
 
-    color: #3697ff;
+    color: #7ddbb2;
 
     font-size: 12px;
     font-weight: 700;
@@ -58,7 +58,7 @@
 .feedback-actions-text h2 {
     margin: 0 0 10px;
 
-    color: #f4f7fb;
+    color: #f4f4f5;
 
     font-size: 27px;
     font-weight: 700;
@@ -72,7 +72,7 @@
 
     max-width: 600px;
 
-    color: #a9c0d9;
+    color: #7ddbb2;
 
     font-size: 16px;
     line-height: 1.7;
@@ -115,34 +115,34 @@
 
 
 .feedback-dashboard-button {
-    border: 1px solid #3294ff;
+    border: 1px solid #3a414d;
 
-    background: #2f91f4;
+    background: #14243c;
 
-    color: #ffffff;
+    color: #f4f4f5;
 }
 
 
 .feedback-dashboard-button:hover {
-    background: #3b9cff;
+    background: #14243c;
 
     transform: translateY(-2px);
 }
 
 
 .feedback-continue-button {
-    border: 1px solid #28577f;
+    border: 1px solid #3a414d;
 
     background: transparent;
 
-    color: #dcecff;
+    color: #f4f4f5;
 }
 
 
 .feedback-continue-button:hover {
-    background: #123658;
+    background: #222832;
 
-    border-color: #3b80b8;
+    border-color: #3a414d;
 
     transform: translateY(-2px);
 }

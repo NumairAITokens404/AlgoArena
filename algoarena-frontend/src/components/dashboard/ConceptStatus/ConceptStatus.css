@@ -41,11 +41,11 @@
     background:
         linear-gradient(
             135deg,
-            #0c2d53,
-            #0a2748
+            #222832,
+            #222832
         );
 
-    border: 1px solid #174e80;
+    border: 1px solid #3a414d;
 
     border-radius: 16px;
 
@@ -58,13 +58,13 @@
 .concept-status-row:hover {
     transform: translateX(3px);
 
-    border-color: #28699f;
+    border-color: #3a414d;
 
     background:
         linear-gradient(
             135deg,
-            #0e3159,
-            #0b294b
+            #222832,
+            #222832
         );
 }
 
@@ -88,7 +88,7 @@
 
     border: 1px solid rgba(47, 145, 255, 0.2);
 
-    color: #62adff;
+    color: #7ddbb2;
 
     font-size: 11px;
 
@@ -107,7 +107,7 @@
 
     font-weight: 650;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 }
 
 .concept-status-info p {
@@ -115,7 +115,7 @@
 
     font-size: 14px;
 
-    color: #7895b2;
+    color: #7ddbb2;
 }
 
 
@@ -173,7 +173,7 @@
 /* IMPROVING */
 
 .concept-status-improving {
-    color: #72b8ff;
+    color: #7ddbb2;
 
     background: rgba(47, 145, 255, 0.08);
 
@@ -181,7 +181,7 @@
 }
 
 .concept-status-improving .status-dot {
-    background: #3295ff;
+    background: #14243c;
 
     box-shadow:
         0 0 8px rgba(47, 145, 255, 0.5);
@@ -191,7 +191,7 @@
 /* NOT ATTEMPTED */
 
 .concept-status-not-attempted {
-    color: #8ca6c0;
+    color: #7ddbb2;
 
     background: rgba(116, 143, 171, 0.07);
 
@@ -199,7 +199,7 @@
 }
 
 .concept-status-not-attempted .status-dot {
-    background: #718ba5;
+    background: #14243c;
 }
 
 
@@ -212,9 +212,9 @@
 
     text-align: center;
 
-    background: #0c2d53;
+    background: #222832;
 
-    border: 1px solid #174e80;
+    border: 1px solid #3a414d;
 
     border-radius: 19px;
 }
@@ -222,7 +222,7 @@
 .concept-status-empty h3 {
     margin: 0 0 9px;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 
     font-size: 18px;
 }
@@ -232,7 +232,7 @@
 
     margin: 0 auto;
 
-    color: #8da6c0;
+    color: #7ddbb2;
 
     font-size: 15px;
 

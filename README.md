@@ -1,6 +1,6 @@
 # AlgoArena
 
-A React + Express + MongoDB coding practice app. Solve JavaScript problems, answer conceptual questions, and track progress. Gemini can analyze your actual implementation and grade your explanations. Hindsight integration is deferred.
+A React + Express + MongoDB coding practice app. Solve problems in JavaScript, Python, or C++, answer conceptual questions, and track progress. Gemini can analyze your actual implementation and grade your explanations. Hindsight integration is deferred.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ Restart the backend after changing configuration. Choose a model available to yo
 - `npm run dev` — frontend and API with reload.
 - `npm start` — build the frontend, then serve the whole app from **http://127.0.0.1:8080**.
 - `npm run build` — production frontend build.
-- `npm test` — backend integration and JavaScript execution tests (uses an isolated temporary MongoDB).
+- `npm test` — backend integration and multi-language execution tests (uses an isolated temporary MongoDB).
 - `npm run lint` — frontend lint checks.
 
 `PORT` changes the API port. If changing it during development, update the proxy target in `algoarena-frontend/vite.config.js` too. `CLIENT_ORIGIN` controls the allowed browser origin; when using the alternate `http://localhost:5173` address, the default origin allows it. For a separately hosted frontend, set its `VITE_API_URL` and configure server CORS/cookie settings for that deployment.
@@ -49,10 +49,10 @@ algoarena-backend/server/
   auth.js                   HttpOnly session cookies
   database.js               Configured or managed local MongoDB
   models.js                 Mongoose models and numeric API IDs
-  data/problems.js          Thirty seeded JavaScript problems and test cases
+  data/problems.js          Thirty seeded problems with language-specific starter templates and test cases
   services/ai.js            Gemini structured outputs and practice questions
   services/learning.js      Quiz generation, evaluation and cached reports
-  services/execution.js     Bounded JavaScript child-process execution
+  services/execution.js     Bounded JavaScript execution; native-execution.js adds Python/C++
   services/dashboard.js     Progress and recommendations
 algoarena-backend/test/      Integration and runner tests
 legacy/spring-backend/       Original Java backend, retained for reference
@@ -60,7 +60,7 @@ legacy/spring-backend/       Original Java backend, retained for reference
 
 ## Migration notes
 
-The active backend is entirely JavaScript. Common API paths and numeric IDs remain compatible with the React screens. MongoDB replaces MySQL; existing MySQL records are **not** imported. Seeded problems include descriptions, JavaScript starter functions, public examples, hidden tests, and learning hints. Problems 6 and 10 support in-place array mutation and linked-list inputs respectively. Failed as well as accepted submissions are saved; solved counts deduplicate accepted problems.
+The active backend is entirely JavaScript. Common API paths and numeric IDs remain compatible with the React screens. MongoDB replaces MySQL; existing MySQL records are **not** imported. Seeded problems include descriptions, JavaScript, Python, and C++ starter functions, public examples, hidden tests, and learning hints. Problems 6 and 10 support in-place array mutation and linked-list inputs respectively. Failed as well as accepted submissions are saved; solved counts deduplicate accepted problems.
 
 Passwords are BCrypt-hashed; random session tokens are hashed in MongoDB and sent through HttpOnly cookies. The server derives account ownership from the session rather than trusting frontend user IDs. Old localStorage login records from the Java app do not establish a session: log in again. Quizzes can resume after a refresh and final reports are cached.
 
@@ -85,3 +85,22 @@ A submission under 30 seconds, a paste, large insertion or focus change is a rev
 
 
 For an opt-in end-to-end Gemini check, run `npm run test:gemini`. It uses your configured API quota, synthetic code/answers and a disposable MongoDB, then saves the report under ignored `.cache/gemini-smoke-report.json`. The normal test suite makes no live Gemini calls. Temporary provider errors receive up to three attempts; failed grading preserves previously saved answers and evaluations.
+
+
+## Visual theme
+
+The interface uses Payerline-inspired warm paper (#fbf9f4), graphite/ink (#101b2b), emerald (#089868), and mint (#d0f1e1). Geist, Geist Mono and Instrument Serif are bundled locally through Fontsource. The hero review is a clearly labeled illustrative animation, with pause/replay and a static reduced-motion state; it is not a student's real result. No scrolling ticker/banner is included.
+
+The supplied AeroShards source is integrated as a lazy-loaded graphite/chrome hero backdrop with a low particle count and DPR cap. Browsers without WebGPU, mobile screens and reduced-motion users receive a lightweight Canvas 2D shard renderer (static when reduced motion is requested). Background graphics never intercept buttons or editor input.
+
+### Additional solving languages
+
+The selector supports JavaScript, Python 3, and C++17 with separate drafts and matching starter templates for all 30 problems. Submissions retain the selected language, which is passed into Gemini analysis, quiz generation, evaluation, and feedback.
+
+Python/C++ execution currently requires macOS with Xcode Command Line Tools. They run in temporary directories under a restricted macOS sandbox with no inherited secrets or network access, bounded runtime/output, and cleanup after each run. This remains a local-development runner; public deployments require a dedicated isolated judge. Java is not offered because no working Java runtime is configured.
+
+`npm run test:gemini -- --python` exercises acceptance, five live Gemini questions, all answers, report generation, activity metrics, and cached feedback in an isolated disposable database. It uses Gemini quota.
+
+Elapsed attempt time is computed from the server timestamp. Active editing, paste, hidden-page, and focus events are client-reported signals. Gemini receives them as context; none prove copying or verify authorship.
+
+The permanent black shard scene is shared across all routes. It is capped at 30 FPS, 650 shards and device-pixel-ratio 1, with bloom disabled to reduce sustained GPU load. It pauses in hidden tabs and respects reduced-motion preferences. White cards use black text.

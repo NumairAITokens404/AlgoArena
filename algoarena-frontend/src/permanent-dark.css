@@ -1,0 +1,142 @@
+/* One permanent graphite theme and one shared scene for every route. */
+:root {
+  color-scheme: dark;
+  --paper: #101216;
+  --surface: #181c23ed;
+  --ink: #f4f4f5;
+  --muted: #b5bcc8;
+  --line: #3a414d;
+  --mint: #164b38;
+  --green: #7ddbb2;
+  --navy-dark: transparent;
+  --navy: transparent;
+  --navy-light: #222832;
+  --navy-card: #181c23ed;
+  --blue: #293b35;
+  --blue-bright: #7ddbb2;
+  --blue-soft: #99d9be;
+  --white: #f4f4f5;
+  --text-primary: #f4f4f5;
+  --text-secondary: #b5bcc8;
+  --text-muted: #a2acba;
+  --border-blue: #3a414d;
+  --border-soft: #3a414d;
+  --success: #7ddbb2;
+  --warning: #f5c879;
+}
+html,body { background: #101216; color: var(--ink); }
+#root,.app-shell { min-height: 100vh; isolation: isolate; }
+.app-shell > .graphite-background {
+  position: fixed; inset: 0; z-index: -1; opacity: 1; mask-image: none;
+  pointer-events: none; background: #101216;
+}
+.app-content { min-height: 100vh; }
+.home-page,.home-page main,.hero-section,.feature-highlights,.featured-problems,
+.how-algoarena-works,.how-it-works,.learning-approach,.platform-stats,.call-to-action,
+.problems-page,.problem-details-page,.dashboard-page,.dashboard-state-page,
+.final-feedback-page,.final-feedback-loading,.final-feedback-error,.quiz-page {
+  background: transparent;
+}
+.hero-section { isolation: auto; }
+.hero-section::before { display: none; }
+.hero-container { z-index: auto; }
+.hero-content { background: transparent; }
+.hero-title,.hero-description,.hero-stats,.hero-footnote,
+.feature-heading,.how-heading,.learning-heading,.stats-intro,.problems-header,.dashboard-header {
+  text-shadow: 0 2px 12px #101216, 0 0 25px #101216;
+}
+.navbar { background: #101216e8; border-color: var(--line); }
+.navbar-logo,.navbar-logo-wordmark > span { color: var(--ink); }
+.navbar-avatar { background: #293b35; color: #f4f4f5; }
+.footer { background: #101216d9; backdrop-filter: blur(12px); }
+.bubble-panel,.auth-modal,.register-modal { background: #181c23f5; }
+.bubble-toggle,.bubble-item { background: #222832; color: var(--ink); }
+.bubble-toggle:hover,.bubble-toggle.is-open { background: #303843; }
+.bubble-item.bubble-account-action { background: #164b38; color: #a7efd1; }
+.attempt-sheet,.attempt-side-note,.feature-card,.how-card,.problem-card,
+.code-editor,.problem-description,.dashboard-state-card,.no-problems,
+.final-feedback-loading-card,.final-feedback-error-card { background: #181c23f2; border-color: var(--line); color: var(--ink); }
+.attempt-sheet-bar,.preview-code,.code-editor-header,.code-editor-footer,.attempt-activity { background: #14181ff5; }
+.attempt-checks li { background: #1c2129; }
+.attempt-checks li.check-warning { background: #292317; }
+.check-current { background: #1b2924 !important; }
+.attempt-checks li > div > span,.attempt-sheet-intro h2,.attempt-ring > span { color: var(--ink); }
+.check-note,.check-awaiting,.sheet-eyebrow,.attempt-sheet-intro p,.attempt-sheet-footer { color: var(--muted); }
+.check-correction { background: #164b38; color: #a7efd1; }
+.check-warning-note,.review-warning,.attempt-state.has-warnings { background: #47351c; color: #f5cd8b; }
+.check-symbol.done,.review-ready { background: #087b59; color: white; }
+.attempt-state.complete { background: #164b38; color: #a7efd1; }
+.preview-code code,.code-input { color: #e4e4e7; }
+.preview-code i { color: #7ddbb2; }
+input,select,textarea,.auth-modal input,.register-modal input { color: #f4f4f5; background: #14181f; border-color: var(--line); }
+input::placeholder,textarea::placeholder { color: #a2acba; }
+.auth-background,.register-background { background: transparent; }
+.auth-overlay,.register-overlay { background: #101216b3; backdrop-filter: blur(10px); }
+.auth-background-content,.register-bg-content { display: none; }
+.auth-submit,.register-submit,.submit-code-button,.problem-login-button,
+.problems-retry-button,.execution-primary-button,.navbar-get-started,.cta-primary {
+  background: #087b59; border-color: #087b59; color: #ffffff;
+}
+.hero-primary-button { background: #e4e4e7; color: #101216; border-color: #e4e4e7; }
+.hero-primary-button:hover { background: #ffffff; color: #101216; }
+.hero-secondary-button { background: #191d24e8; color: #f4f4f5; border-color: #626974; }
+.cta-container { background: #181c23e8; }
+::selection { background: #226047; color: #ffffff; }
+.hero-section[data-shard-mode="dark"] { background: transparent; }
+.final-feedback-error { min-height: calc(100svh - 74px); display: grid; place-items: center; padding: 40px 24px; }
+.final-feedback-error-card { max-width: 560px; padding: 36px; border: 1px solid var(--line); border-radius: 20px; text-align: center; }
+.final-feedback-error-card button { background: #087b59; color: white; border: 1px solid #087b59; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+.quiz-error-card,.quiz-state-card { background: #181c23f2; border-color: var(--line); }
+
+/* Paper cards retain the original contrast against the black shard scene. */
+:is(.attempt-sheet,.attempt-side-note,.feature-card,.how-card,.problem-card,.code-editor,.problem-description,.auth-modal,.register-modal,.dashboard-state-card,.no-problems,.final-feedback-loading-card,.final-feedback-error-card,.quiz-card,.quiz-question-card,.quiz-state-card,.quiz-error-card,.ai-learning-feedback,[class$="-card"]) {
+  --ink: #101b2b; --muted: #5b6472; --line: #e2ded5; --surface: #fefdfb; --navy-card: #fefdfb;
+  --white: #101b2b; --text-primary: #101b2b; --text-secondary: #5b6472; --text-muted: #677381;
+  --border-blue: #e2ded5; --border-soft: #e2ded5; --navy-light: #f1eee7;
+  --blue-soft: #087c59; --blue-bright: #087c59; --green: #089868;
+  background: #fefdfb; border-color: #e2ded5; color: #101b2b; text-shadow: none;
+}
+:is(.attempt-sheet,.attempt-side-note,.feature-card,.how-card,.problem-card,.code-editor,.problem-description,.auth-modal,.register-modal,.ai-learning-feedback,[class$="-card"]) :where(h1,h2,h3,h4,p,span,small,label,code,strong,textarea,input,select) { color: #182534; text-shadow: none; }
+.attempt-sheet-bar,.preview-code,.code-editor-header,.code-editor-footer,.attempt-activity { background: #f6f4ef; border-color: #e2ded5; color: #5b6472; }
+.attempt-checks li { background: #fbf9f4; border-color: #e2ded5; }
+.attempt-checks li.check-warning { background: #fffbf2; }
+.attempt-checks li.check-current { background: #edf3ec !important; }
+.attempt-checks li > div > span,.attempt-sheet-intro h2,.attempt-ring > span { color: #182534; }
+.attempt-sheet .check-correction { background: #d0f1e1; color: #064b35; }
+.attempt-sheet .check-warning-note,.attempt-sheet .review-warning,.attempt-sheet .attempt-state.has-warnings { background: #f9e9c9; color: #754608; }
+.attempt-sheet .attempt-state.complete { background: #d0f1e1; color: #064b35; }
+.attempt-sheet .check-symbol.done,.attempt-sheet .review-ready { color: #fff; background: #089868; }
+.attempt-sheet .check-symbol.warning { color: #422603; background: #f3a126; }
+.attempt-sheet .check-note,.attempt-sheet .check-awaiting,.attempt-sheet-intro p,.attempt-sheet-footer { color: #5b6472; }
+.attempt-sheet .preview-code code,.code-editor .code-input { color: #293747; }
+.attempt-sheet .preview-code i { color: #087857; }
+.code-editor .code-input,.auth-modal input,.register-modal input { background: #fefdfb; color: #101b2b; }
+.code-editor .line-numbers { background: #f6f4ef; color: #677381; }
+.problem-description p,.problem-description span { color: #46515e; }
+:is(.auth-modal,.register-modal) input::placeholder { color: #66717c; }
+:is(.auth-modal,.register-modal,.code-editor) :is(.auth-submit,.register-submit,.submit-code-button) { color: #fff; background: #087b59; }
+:is(.auth-modal,.register-modal,.code-editor) :is(.auth-submit,.register-submit,.submit-code-button) span { color: inherit; }
+.problem-card .problem-difficulty.easy,.problem-card .difficulty.easy { color: #087857; background: #d0f1e166; }
+.problem-card .problem-difficulty.medium,.problem-card .difficulty.medium { color: #805313; background: #f4e8d2; }
+.problem-card .problem-difficulty.hard,.problem-card .difficulty.hard { color: #a33131; background: #f9e7e3; }
+.problem-card button { color: #087c59; }
+/* Card copy is pure black, including component-specific paragraph rules. */
+.app-content :is(.attempt-sheet,.attempt-side-note,.feature-card,.how-card,.problem-card,.code-editor,.problem-description,.auth-modal,.register-modal,.ai-learning-feedback,[class$="-card"]) :is(h1,h2,h3,h4,h5,p,span,small,label,code,strong,textarea,input,select) { color: #000000; text-shadow: none; }
+.app-content :is(.auth-modal,.register-modal,.code-editor) :is(.auth-submit,.register-submit,.submit-code-button),
+.app-content :is(.auth-modal,.register-modal,.code-editor) :is(.auth-submit,.register-submit,.submit-code-button) span,
+.app-content .attempt-sheet .check-symbol.done,.app-content .attempt-sheet .review-ready { color: #ffffff; }
+/* Keep moving highlights away from text, while the scene stays visible in the gaps. */
+:is(.hero-content,.feature-heading,.problems-heading,.how-heading,.learning-heading,.stats-intro,.problems-header) {
+  background: #101216f2; border-radius: 20px; padding: 24px; text-shadow: none;
+}
+:is(.feature-heading,.problems-heading,.how-heading,.learning-heading,.stats-intro,.problems-header) :is(h1,h2,h3,p,span) { color: #ffffff; text-shadow: none; }
+.how-step { background: #ffffff; color: #000000; padding: 24px; border: 1px solid #e2ded5; border-radius: 18px; }
+.app-content .how-step :is(h3,p,span) { color: #000000; text-shadow: none; }
+.how-step .step-icon { background: #edf3ec; color: #000000; }
+@media(max-width: 650px) { .hero-content { padding: 20px; } .how-step { padding: 20px; } }
+.how-header { background: #101216f5; border-radius: 20px; padding: 28px; }
+.app-content .how-header :is(h2,h2 span,p) { color: #ffffff; text-shadow: none; }
+.execution-modal { background: #fefdfb; border-color: #e2ded5; color: #000000; }
+.app-content .execution-modal :is(h2,p,span,small,strong) { color: #000000; }
+.execution-modal .execution-modal-close { color: #000000; }
+.execution-modal .execution-primary-button,.execution-modal .execution-primary-button span { background: #087b59; color: #ffffff; }
