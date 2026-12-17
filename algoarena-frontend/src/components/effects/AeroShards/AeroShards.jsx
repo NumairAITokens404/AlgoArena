@@ -1312,8 +1312,6 @@ export default function AeroShards({
           state.last = now;
           return;
         }
-        // Limit sustained GPU work to 30 frames per second.
-        if (state.last && now - state.last < 1000 / 30) return;
         const s = settingsRef.current;
         const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0;
         state.last = now;

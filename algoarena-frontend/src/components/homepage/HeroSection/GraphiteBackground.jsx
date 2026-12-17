@@ -9,20 +9,18 @@ export default function GraphiteBackground() {
         {failed ? <GraphiteFallback dark /> : <Suspense fallback={<GraphiteFallback dark />}>
             <AeroShards
                 shardColor="#a1a1aa"
-                accentColor="#f4f4f5"
+                accentColor="#e4e4e7"
                 placement="full"
                 material="chrome"
                 markers="plus"
-                count={650}
-                dpr={1}
-                speed={0.6}
+                count={1300}
                 depthOfField={0.75}
                 vignette={0.3}
                 mouseInteraction
                 pulseOnClick
                 holdToGather
                 billow={0.7}
-                glow={0}
+                glow={0.25}
                 onError={handleError}
             />
         </Suspense>}

@@ -103,4 +103,4 @@ Python/C++ execution currently requires macOS with Xcode Command Line Tools. The
 
 Elapsed attempt time is computed from the server timestamp. Active editing, paste, hidden-page, and focus events are client-reported signals. Gemini receives them as context; none prove copying or verify authorship.
 
-The permanent black shard scene is shared across all routes. It is capped at 30 FPS, 650 shards and device-pixel-ratio 1, with bloom disabled to reduce sustained GPU load. It pauses in hidden tabs and respects reduced-motion preferences. White cards use black text.
+The permanent black shard scene is shared across all routes. It uses the original 1,300-shard chrome settings, device-pixel-ratio up to 2, native animation frame rate, and bloom at 0.25. It pauses in hidden tabs and respects reduced-motion preferences. White cards use black text.
