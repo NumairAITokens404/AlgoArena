@@ -14,6 +14,7 @@ import FinalFeedbackPage from "./pages/FinalFeedback/FinalFeedback";
 import GraphiteBackground from "./components/homepage/HeroSection/GraphiteBackground";
 import "./theme.css";
 import "./permanent-dark.css";
+import "./readability.css";
 
 function App() {
 

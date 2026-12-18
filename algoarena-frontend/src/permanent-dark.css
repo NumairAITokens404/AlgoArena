@@ -37,7 +37,10 @@ html,body { background: #101216; color: var(--ink); }
 .final-feedback-page,.final-feedback-loading,.final-feedback-error,.quiz-page {
   background: transparent;
 }
-.hero-section { isolation: auto; }
+/* The dark-mode selector must remain transparent too: the shared shard scene
+   is behind the page, so an opaque hero surface hides the live renderer. */
+.hero-section,
+.hero-section[data-shard-mode="dark"] { isolation: auto; background: transparent; }
 .hero-section::before { display: none; }
 .hero-container { z-index: auto; }
 .hero-content { background: transparent; }
