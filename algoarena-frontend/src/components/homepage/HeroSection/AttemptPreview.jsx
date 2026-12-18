@@ -44,7 +44,7 @@ export default function AttemptPreview() {
                     <span>{percent}<small>%</small></span>
                 </div>
             </div>
-            <div className="preview-code"><span>01</span><code><i>const</i> complement = target - nums[i];</code><span>02</span><code><i>if</i> (seen.has(complement)) {'{'}</code><span>03</span><code>  <i>return</i> [seen.get(complement), i];</code><span>04</span><code>{'}'}</code></div>
+
             <ol className="attempt-checks">
                 {checks.map(([label, note], index) => {
                     const correction = index >= 2;

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import ProblemCard from "../../components/problems/ProblemCard/ProblemCard";
 import ProblemFilters from "../../components/problems/ProblemFilters/ProblemFilters";
 
-import { getAllProblems } from "../../services/problemService";
+import { getAllProblems, getCachedProblems } from "../../services/problemService";
 
 import "./Problems.css";
 
@@ -13,43 +13,29 @@ function Problems({ onRequireLogin }) {
     const [difficulty, setDifficulty] = useState("ALL");
     const [concept, setConcept] = useState("ALL");
 
-    const [problems, setProblems] = useState([]);
+    const [problems, setProblems] = useState(() => getCachedProblems() || []);
 
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(() => !getCachedProblems());
     const [error, setError] = useState("");
     const [reload, setReload] = useState(0);
 
 
     useEffect(() => {
         const controller = new AbortController();
-        let retryTimer;
         async function fetchProblems() {
-            for (let attempt = 0; attempt < 5; attempt++) {
-                try {
-                    const data = await getAllProblems({ signal: controller.signal });
-                    if (controller.signal.aborted) return;
-                    setProblems(data);
-                    setError("");
-                    setLoading(false);
-                    return;
-                } catch (err) {
-                    if (controller.signal.aborted) return;
-                    const transient = !err.response || [502, 503, 504].includes(err.response.status);
-                    if (!transient || attempt === 4) {
-                        setError("Unable to load problems.");
-                        setLoading(false);
-                        return;
-                    }
-                    // Vite can be ready before the API has started MongoDB and seeded problems.
-                    await new Promise(resolve => {
-                        retryTimer = setTimeout(resolve, 500 * 2 ** attempt);
-                        controller.signal.addEventListener('abort', resolve, { once: true });
-                    });
-                }
+            try {
+                const data = await getAllProblems({ signal: controller.signal });
+                if (controller.signal.aborted) return;
+                setProblems(data);
+                setError("");
+            } catch {
+                if (!controller.signal.aborted) setError("Unable to load problems.");
+            } finally {
+                if (!controller.signal.aborted) setLoading(false);
             }
         }
         void fetchProblems();
-        return () => { controller.abort(); clearTimeout(retryTimer); };
+        return () => controller.abort();
     }, [reload]);
 
 
@@ -118,7 +104,7 @@ function Problems({ onRequireLogin }) {
 
                     {loading ? (
 
-                        <div className="no-problems">
+                        <div className="no-problems" role="status">
 
                             <h3>
                                 Loading problems...
@@ -135,7 +121,7 @@ function Problems({ onRequireLogin }) {
                             </h3>
 
                             <p>
-                                The server may still be starting. Try loading the problems again.
+                                Check your connection and try loading the problems again.
                             </p>
                             <button className="problems-retry-button" onClick={() => {
                                 setLoading(true);
