@@ -26,6 +26,7 @@ import RecommendedProblems
     import DashboardQuote
     from "../../components/dashboard/DashboardQuote/DashboardQuote";
 
+import ProgressTracking from "../../components/dashboard/ProgressTracking/ProgressTracking";
 import "./Dashboard.css";
 
 
@@ -288,6 +289,8 @@ useEffect(() => {
     }
 />
 
+
+                <ProgressTracking history={dashboard?.progressHistory || []} />
 
                 <ConceptProgress
                     progress={progress}

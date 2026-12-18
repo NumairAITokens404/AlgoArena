@@ -1,4 +1,5 @@
 import { Problem, Submission, Evaluation } from '../models.js';
+import { buildProgressHistory } from './progress-history.js';
 export async function understandingSummary(userId) {
   const evaluations = await Evaluation.find({ userId }).sort('_id');
   const groups = new Map();
@@ -30,6 +31,7 @@ export async function dashboard(userId) {
     problems: problems.filter(item => item.concept === p.concept && !solved.has(item.id)).slice(0, 3).map(item => ({ problemId: item.id, title: item.title, description: item.description, concept: item.concept })),
   })).filter(group => group.problems.length);
   return {
+    progressHistory: buildProgressHistory(submissions),
     solvedQuestions: solved.size, totalQuestions: problems.length,
     overallPercentage: problems.length ? Math.round(solved.size / problems.length * 1000) / 10 : 0,
     progress, conceptStatuses: progress.map(({ concept, status }) => ({ concept, status })), recommendations,

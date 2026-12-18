@@ -91,6 +91,9 @@ test('full practice journey saves answers, caches feedback, deduplicates quizzes
   assert.deepEqual(cached.body, report.body);
   const dashboard = await agent.get(`/api/dashboard/user/${user.userId}`).expect(200);
   assert.equal(dashboard.body.solvedQuestions, 1);
+  assert.equal(dashboard.body.progressHistory.length, 90);
+  assert.equal(dashboard.body.progressHistory.at(-1).totalSolved, 1);
+  assert.equal(dashboard.body.progressHistory.reduce((sum, day) => sum + day.solved, 0), 1);
   assert.equal(dashboard.body.overallPercentage, 3.3);
   assert.equal(dashboard.body.recommendations[0].problems[0].problemId, 2);
   await agent.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);

@@ -1,4 +1,5 @@
-import { Clock3, PencilLine, ClipboardPaste, PanelsTopLeft, Focus } from 'lucide-react';
+import { PencilLine, ClipboardPaste, PanelsTopLeft, Focus } from 'lucide-react';
+import TimeWheel from "../TimeWheel/TimeWheel";
 import "./CodeEditor.css";
 const duration = value => {
     const seconds = Math.max(0, Math.floor(value || 0));
@@ -35,12 +36,13 @@ function CodeEditor({
 
             </div>
 
+            {tracking?.ready && <TimeWheel seconds={tracking.elapsed} />}
+
             <aside className="attempt-activity" aria-label="Attempt activity">
                 <p>Attempt tracking is on: editing time, paste counts and tab/focus changes are recorded for your learning report. These signals do not prove copying. Reloading starts a new attempt.</p>
                 {tracking?.error ? <p role="alert">{tracking.error} <button onClick={tracking.retry}>Retry tracking</button></p> : !tracking?.ready ? <p>Starting your attempt...</p> : (
                     <dl className="attempt-metrics">
                         {[
-                            [Clock3, 'Elapsed', duration(tracking.elapsed), 'Time since this attempt started.'],
                             [PencilLine, 'Active editing', duration(tracking.display.activeEditingSeconds), 'Estimated time spent actively editing.'],
                             [ClipboardPaste, 'Pastes', tracking.display.pasteEvents, 'Paste events observed in the editor.'],
                             [PanelsTopLeft, 'Tab switches', tracking.display.tabSwitches, 'Times this page became hidden.'],

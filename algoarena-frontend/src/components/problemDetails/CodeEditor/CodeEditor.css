@@ -348,7 +348,7 @@
 .attempt-activity p { margin: 6px 0; }
 
 /* Readable activity tiles, without implying that a count proves copying. */
-.attempt-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0 4px; }
+.attempt-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 4px; }
 .attempt-metric { min-width: 0; padding: 13px 12px 11px; background: #ffffff; border: 1px solid #d8dcd9; border-radius: 12px; box-shadow: 0 2px 4px #10121605; }
 .attempt-metric:first-child { background: #e8f5ed; border-color: #a6d0b7; }
 .attempt-metric dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #000; font-size: 11px; line-height: 1.4; font-weight: 500; }
