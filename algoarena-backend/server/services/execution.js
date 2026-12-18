@@ -1,3 +1,5 @@
+import { config } from '../config.js';
+import { onlineExecute } from './online-compiler.js';
 import { nativeExecute } from './native-execution.js';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -6,12 +8,13 @@ import { performance } from 'node:perf_hooks';
 import { HttpError } from '../errors.js';
 const runner = fileURLToPath(new URL('./runner.cjs', import.meta.url));
 let activeRuns = 0;
-export async function execute(problem, code, language = 'JavaScript') {
+export async function execute(problem, code, language = 'JavaScript', { onlineCompilerKey = config.onlineCompilerKey, localExecution = config.localExecution, fetchImpl } = {}) {
+  if (!onlineCompilerKey && !localExecution) throw new HttpError(503, 'Code execution is disabled. Configure ONLINE_COMPILER_API_KEY on the backend.');
   if (activeRuns >= 2) throw new HttpError(429, 'The runner is busy. Please try again shortly.');
   activeRuns++;
   const start = performance.now();
   try {
-    const result = language !== 'JavaScript' ? await nativeExecute(problem, code, language) : await new Promise((resolve, reject) => {
+    const result = onlineCompilerKey ? await onlineExecute(problem, code, language, { apiKey: onlineCompilerKey, fetchImpl }) : language !== 'JavaScript' ? await nativeExecute(problem, code, language) : await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, ['--permission', `--allow-fs-read=${runner}`, '--max-old-space-size=64', runner], {
         env: {}, stdio: ['pipe', 'pipe', 'pipe'], cwd: fileURLToPath(new URL('.', import.meta.url)),
       });
@@ -41,7 +44,7 @@ export async function execute(problem, code, language = 'JavaScript') {
       const test = problem.testCases[i];
       const actual = result.results?.[i];
       if (!actual || actual.error || !isDeepStrictEqual(actual.output, test.expected)) {
-        const message = actual?.error || (test.hidden ? 'A hidden test case failed.' : `Expected ${JSON.stringify(test.expected)}; received ${JSON.stringify(actual?.output ?? null)}.`);
+        const message = test.hidden ? 'A hidden test case failed.' : actual?.error || `Expected ${JSON.stringify(test.expected)}; received ${JSON.stringify(actual?.output ?? null)}.`;
         return { status: actual?.status || 'WRONG_ANSWER', totalTestCases, passedTestCases, message, executionTime: Math.round(performance.now() - start) };
       }
       passedTestCases++;

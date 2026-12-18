@@ -31,7 +31,7 @@ function run(command, args, directory, input = '', timeout = 6000) {
     child.stdin.on('error', () => {}); child.stdin.end(input);
   });
 }
-const pythonRunner = `import sys, json, resource, contextlib, io, copy
+export const pythonRunner = `import sys, json, resource, contextlib, io, copy
 resource.setrlimit(resource.RLIMIT_CPU, (4, 4))
 resource.setrlimit(resource.RLIMIT_FSIZE, (262144, 262144))
 payload = json.load(sys.stdin)
@@ -87,7 +87,7 @@ void emit(bool v){cout << (v ? "true" : "false");}
 template<class T> void emit(const vector<T>& v){cout << "[";for(size_t i=0;i<v.size();i++){if(i)cout << ",";emit(v[i]);}cout << "]";}
 `;
 const literal = v => Array.isArray(v) ? `{${v.map(literal).join(',')}}` : JSON.stringify(v);
-function cppSource(problem, code) {
+export function cppSource(problem, code) {
   const { id, types } = signature(problem);
   const cases = problem.testCases.map((test, n) => {
     const args = test.args.map((arg, i) => types[i] === 'list'

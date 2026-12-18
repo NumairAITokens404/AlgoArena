@@ -33,7 +33,7 @@ const executionInput = z.object({ problemId: z.coerce.number().int().positive(),
 const quizInput = z.object({ submissionId: z.coerce.number().int().positive(), problemId: z.coerce.number().int().positive().optional() });
 const answerInput = z.object({ questionId: z.coerce.number().int().positive(), submissionId: z.coerce.number().int().positive(), answer: z.string().trim().min(1).max(10000) });
 
-export function createApp({ ai = createAi(), localExecution = config.localExecution } = {}) {
+export function createApp({ ai = createAi(), localExecution = config.localExecution, onlineCompilerKey = config.onlineCompilerKey, compilerFetch } = {}) {
   const app = express();
   const learning = createLearning(ai);
   app.disable('x-powered-by');
@@ -60,7 +60,7 @@ export function createApp({ ai = createAi(), localExecution = config.localExecut
     attempts.set(key, entry);
     next();
   });
-  app.get('/api/health', (_req, res) => res.json({ status: 'ok', backend: 'node-express', database: 'mongodb', aiEnabled: ai.enabled, executionEnabled: localExecution }));
+  app.get('/api/health', (_req, res) => res.json({ status: 'ok', backend: 'node-express', database: 'mongodb', aiEnabled: ai.enabled, executionEnabled: Boolean(onlineCompilerKey || localExecution), executionProvider: onlineCompilerKey ? 'onlinecompiler' : localExecution ? 'local' : 'disabled' }));
   app.get('/api/test', (_req, res) => res.json({ message: 'AlgoArena Node API is running.' }));
   app.post('/api/users/register', async (req, res) => {
     const input = registration.parse(req.body);
@@ -108,7 +108,7 @@ export function createApp({ ai = createAi(), localExecution = config.localExecut
     res.status(201).json({ attemptId: attempt.id, startedAt: attempt.startedAt });
   });
   async function run(req, res) {
-    if (!localExecution) throw new HttpError(503, 'Code execution is disabled on this server.');
+    if (!onlineCompilerKey && !localExecution) throw new HttpError(503, 'Code execution is disabled on this server.');
     const input = executionInput.parse(req.body);
     const problem = await Problem.findById(input.problemId);
     if (!problem) throw new HttpError(404, 'Problem not found.');
@@ -118,7 +118,7 @@ export function createApp({ ai = createAi(), localExecution = config.localExecut
       if (!attempt || attempt.userId !== req.userId || attempt.problemId !== input.problemId) throw new HttpError(403, 'Attempt does not belong to this account and problem.');
     }
     const activity = summarizeActivity(attempt, input.signals);
-    const result = await execute(problem, input.code, input.language);
+    const result = await execute(problem, input.code, input.language, { onlineCompilerKey, localExecution, fetchImpl: compilerFetch });
     const submission = await create(Submission, { ...input, activity, userId: req.userId, status: result.status, executionTime: result.executionTime });
     res.json({ ...result, activity, submissionId: submission.id });
   }

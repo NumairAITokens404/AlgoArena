@@ -15,7 +15,8 @@
     "build": "npm run build --workspace algoarena-frontend",
     "test": "npm test --workspace algoarena-backend",
     "lint": "npm run lint --workspace algoarena-frontend",
-    "test:gemini": "node scripts/test-gemini.mjs"
+    "test:gemini": "node scripts/test-gemini.mjs",
+    "test:compiler": "node scripts/test-online-compiler.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

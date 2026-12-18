@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execute } from '../server/services/execution.js';
+import { execute as executeConfigured } from '../server/services/execution.js';
+const execute = (problem, code, language) => executeConfigured(problem, code, language, { onlineCompilerKey: '', localExecution: true });
 import { problems } from '../server/data/problems.js';
 import { starterCodes } from '../server/services/languages.js';
 const cases = [

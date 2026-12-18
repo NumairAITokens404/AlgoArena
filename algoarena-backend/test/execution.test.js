@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execute } from '../server/services/execution.js';
+import { execute as executeConfigured } from '../server/services/execution.js';
+const execute = (problem, code, language) => executeConfigured(problem, code, language, { onlineCompilerKey: '', localExecution: true });
 import { problems } from '../server/data/problems.js';
 export const solutions = [
   'function twoSum(nums,target){const seen=new Map();for(let i=0;i<nums.length;i++){if(seen.has(target-nums[i]))return [seen.get(target-nums[i]),i];seen.set(nums[i],i);}}',

@@ -66,7 +66,7 @@ Passwords are BCrypt-hashed; random session tokens are hashed in MongoDB and sen
 
 ## Execution and deployment
 
-The built-in runner is for **your own local development submissions**. It uses a separate Node process, restricted permissions, a VM context, time/memory/output limits, and no inherited environment. Node VM/permission controls are not a secure sandbox for hostile code. Before a public deployment, use a dedicated isolated judge service. `ENABLE_LOCAL_EXECUTION=false` disables execution; it defaults off when `NODE_ENV=production`.
+The built-in runner is for **your own local development submissions**. It uses a separate Node process, restricted permissions, a VM context, time/memory/output limits, and no inherited environment. Node VM/permission controls are not a secure sandbox for hostile code. Before a public deployment, use a dedicated isolated judge service. `ENABLE_LOCAL_EXECUTION=false` disables local execution; a configured `ONLINE_COMPILER_API_KEY` enables the remote runner. Local execution defaults off when `NODE_ENV=production`.
 
 For production, supply `MONGODB_URI`, configure HTTPS and the allowed origin, and run the API behind your hosting platform. The Dockerfile uses Node rather than Java and must be built from the repository root:
 
@@ -97,10 +97,21 @@ The supplied AeroShards source is integrated as a lazy-loaded graphite/chrome he
 
 The selector supports JavaScript, Python 3, and C++17 with separate drafts and matching starter templates for all 30 problems. Submissions retain the selected language, which is passed into Gemini analysis, quiz generation, evaluation, and feedback.
 
-Python/C++ execution currently requires macOS with Xcode Command Line Tools. They run in temporary directories under a restricted macOS sandbox with no inherited secrets or network access, bounded runtime/output, and cleanup after each run. This remains a local-development runner; public deployments require a dedicated isolated judge. Java is not offered because no working Java runtime is configured.
+Python/C++ local execution requires macOS with Xcode Command Line Tools. They run in temporary directories under a restricted macOS sandbox with no inherited secrets or network access, bounded runtime/output, and cleanup after each run. This remains a local-development runner; public deployments require a dedicated isolated judge. Java is not offered because no working Java runtime is configured.
 
 `npm run test:gemini -- --python` exercises acceptance, five live Gemini questions, all answers, report generation, activity metrics, and cached feedback in an isolated disposable database. It uses Gemini quota.
 
 Elapsed attempt time is computed from the server timestamp. Active editing, paste, hidden-page, and focus events are client-reported signals. Gemini receives them as context; none prove copying or verify authorship.
 
 The permanent black shard scene is shared across all routes. It uses the original 1,300-shard chrome settings, device-pixel-ratio up to 2, native animation frame rate, and bloom at 0.25. It pauses in hidden tabs and respects reduced-motion preferences. White cards use black text.
+
+
+## OnlineCompiler runner
+
+Set `ONLINE_COMPILER_API_KEY` in `algoarena-backend/.env` for local use and in your Render backend's environment for deployment. Restart/redeploy the backend after changing it. Keep actual credentials out of Git; `.env.example` contains only an empty placeholder.
+
+When the key is present, JavaScript, Python, and C++ submissions run through OnlineCompiler's synchronous API. Function wrappers handle regular arguments, in-place array changes, and linked lists. Expected answers stay on the AlgoArena backend, which checks the returned results and saves the submission. Provider authentication errors, quota errors, invalid replies, and request timeouts produce retryable HTTP errors rather than a saved wrong-answer submission. No remote failure falls back to local execution.
+
+`ENABLE_LOCAL_EXECUTION=false` disables only the development runner: a configured OnlineCompiler key still enables remote execution. Without a key, Python/C++ local execution requires macOS. Public deployment should set `ENABLE_LOCAL_EXECUTION=false`. `/api/health` reports `executionEnabled` and `executionProvider`, without exposing the key.
+
+Verify provider-independent behavior with `npm test`. For a real-provider check, run `npm run test:compiler`; this requires the backend key and uses a small number of API runs, without modifying database records.

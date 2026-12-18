@@ -23,6 +23,7 @@ try {
   server = createApp().listen(config.port, config.host);
   await new Promise((resolve, reject) => { server.once('listening', resolve); server.once('error', reject); });
   console.log(`AlgoArena API: http://${config.host}:${config.port}`);
+  console.log(config.onlineCompilerKey ? 'OnlineCompiler execution enabled.' : config.localExecution ? 'Local development execution enabled.' : 'Code execution disabled: configure ONLINE_COMPILER_API_KEY.');
   console.log(config.geminiKey ? 'Gemini AI enabled.' : 'Practice mode: no Gemini key; quiz answers are saved without AI grading.');
 } catch (error) {
   console.error('Startup failed:', error.message);

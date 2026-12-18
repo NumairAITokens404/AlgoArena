@@ -15,7 +15,7 @@ before(async () => {
   await mongoose.connect(mongo.getUri('algoarena-tests'));
   await initializeModels();
   await seedProblems();
-  app = createApp({ ai: createAi({ apiKey: '' }), localExecution: true });
+  app = createApp({ ai: createAi({ apiKey: '' }), localExecution: true, onlineCompilerKey: '' });
   agent = request.agent(app);
   const response = await agent.post('/api/users/register').send({ name: 'Test User', email: 'TEST@example.com', password: 'password123' }).expect(201);
   user = response.body;
@@ -118,7 +118,7 @@ test('AI journey analyses the submitted code and grades all five answers once', 
     evaluate: async () => { graded++; return { understandingLevel: 'PARTIAL', feedback: 'Explain why the inner loop starts after the outer index.' }; },
     report: async (_problem, _code, _analysis, _evaluations, activity) => { assert.equal(activity.available, false); reported++; return { activitySummary: 'Activity was not recorded; authorship cannot be verified.', overallUnderstanding: 'You understand pair comparisons.', whatYouUnderstand: ['Pair enumeration'], whatYouShouldImprove: ['Complexity reasoning'], keyTakeaway: 'Nested loops compare many pairs.', nextFocus: 'Hash Map' }; },
   };
-  const aiAgent = request.agent(createApp({ ai, localExecution: true }));
+  const aiAgent = request.agent(createApp({ ai, localExecution: true, onlineCompilerKey: '' }));
   await aiAgent.post('/api/users/login').send({ email: 'test@example.com', password: 'password123' }).expect(200);
   const run = await aiAgent.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);
   const submissionId = run.body.submissionId;
@@ -163,7 +163,7 @@ test('a temporary grading failure resumes saved evaluations without repeating co
     },
     report: async () => { reported++; return { overallUnderstanding: 'You understand the implementation.', activitySummary: 'No activity recorded; authorship cannot be verified.' }; },
   };
-  const client = request.agent(createApp({ ai, localExecution: true }));
+  const client = request.agent(createApp({ ai, localExecution: true, onlineCompilerKey: '' }));
   await client.post('/api/users/login').send({ email: 'test@example.com', password: 'password123' }).expect(200);
   const run = await client.post('/api/code-execution/run').send({ problemId: 1, code }).expect(200);
   const submissionId = run.body.submissionId;
@@ -177,4 +177,19 @@ test('a temporary grading failure resumes saved evaluations without repeating co
   assert.equal(gradingCalls, 6); assert.equal(analyzed, 1); assert.equal(reported, 1);
   await client.get(`/api/evaluations/submission/${submissionId}/final-feedback`).expect(200);
   assert.equal(gradingCalls, 6); assert.equal(reported, 1);
+});
+
+
+test('remote execution works with local execution disabled and provider outages do not save submissions', async () => {
+  let fail = false;
+  const remote = request.agent(createApp({ ai: createAi({ apiKey: '' }), localExecution: false, onlineCompilerKey: 'test-key', compilerFetch: async () => fail ? new Response('{}', {status:503}) : new Response(JSON.stringify({exit_code:0,output:JSON.stringify({results:[{output:[0,1]},{output:[1,2]},{output:[0,1]},{output:[0,2]}]})})) }));
+  await remote.post('/api/users/login').send({email:'test@example.com',password:'password123'}).expect(200);
+  const health = await remote.get('/api/health').expect(200);
+  assert.equal(health.body.executionProvider, 'onlinecompiler');
+  assert.equal(health.body.executionEnabled, true);
+  assert.equal((await remote.post('/api/code-execution/run').send({problemId:1,code})).body.status,'ACCEPTED');
+  const before = await Submission.countDocuments();
+  fail = true;
+  await remote.post('/api/code-execution/run').send({problemId:1,code}).expect(503);
+  assert.equal(await Submission.countDocuments(),before);
 });
