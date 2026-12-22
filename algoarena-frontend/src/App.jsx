@@ -11,10 +11,18 @@ import Register from "./pages/Register/Register";
 import QuizPage from "./components/quiz/QuizPage";
 import FinalFeedbackPage from "./pages/FinalFeedback/FinalFeedback";
 
+import GraphiteBackground from "./components/homepage/HeroSection/GraphiteBackground";
+import "./theme.css";
+import "./permanent-dark.css";
+import "./readability.css";
+
 function App() {
 
     return (
         <BrowserRouter>
+            <div className="app-shell">
+            <GraphiteBackground />
+            <div className="app-content">
 
             {/* 
              * GLOBAL NAVBAR
@@ -82,6 +90,8 @@ function App() {
 
             </Routes>
 
+        </div>
+            </div>
         </BrowserRouter>
     );
 }

@@ -1,6 +1,5 @@
 // import Navbar from "../../components/homepage/Navbar/Navbar";
 import HeroSection from "../../components/homepage/HeroSection/HeroSection";
-import FeatureHighlights from "../../components/homepage/FeatureHighlights/FeatureHighlights";
 import FeaturedProblems from "../../components/homepage/FeaturedProblems/FeaturedProblems";
 import PlatformStats from "../../components/homepage/PlatformStats/PlatformStats";
 import CallToAction from "../../components/homepage/CallToAction/CallToAction";
@@ -17,7 +16,6 @@ function Home() {
 
             <main>
                 <HeroSection />
-                <FeatureHighlights />
                 <FeaturedProblems />
                 <HowAlgoArenaWorks/>
                 <PlatformStats />

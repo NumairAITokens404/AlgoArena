@@ -3,11 +3,11 @@ import "./PlatformStats.css";
 function PlatformStats() {
     const stats = [
         {
-            value: "100+",
+            value: "30",
             label: "Coding Problems",
         },
         {
-            value: "20+",
+            value: "8",
             label: "Concepts",
         },
         {

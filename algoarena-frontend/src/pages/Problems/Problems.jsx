@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import ProblemCard from "../../components/problems/ProblemCard/ProblemCard";
 import ProblemFilters from "../../components/problems/ProblemFilters/ProblemFilters";
 
-import { getAllProblems } from "../../services/problemService";
+import { getAllProblems, getCachedProblems } from "../../services/problemService";
 
 import "./Problems.css";
 
@@ -13,46 +13,30 @@ function Problems({ onRequireLogin }) {
     const [difficulty, setDifficulty] = useState("ALL");
     const [concept, setConcept] = useState("ALL");
 
-    const [problems, setProblems] = useState([]);
+    const [problems, setProblems] = useState(() => getCachedProblems() || []);
 
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(() => !getCachedProblems());
     const [error, setError] = useState("");
+    const [reload, setReload] = useState(0);
 
 
     useEffect(() => {
-
-        const fetchProblems = async () => {
-
+        const controller = new AbortController();
+        async function fetchProblems() {
             try {
-
-                setLoading(true);
-                setError("");
-
-                const data = await getAllProblems();
-
+                const data = await getAllProblems({ signal: controller.signal });
+                if (controller.signal.aborted) return;
                 setProblems(data);
-
-            } catch (err) {
-
-                console.error(
-                    "Error fetching problems:",
-                    err
-                );
-
-                setError(
-                    "Unable to load problems."
-                );
-
+                setError("");
+            } catch {
+                if (!controller.signal.aborted) setError("Unable to load problems.");
             } finally {
-
-                setLoading(false);
-
+                if (!controller.signal.aborted) setLoading(false);
             }
-        };
-
-        fetchProblems();
-
-    }, []);
+        }
+        void fetchProblems();
+        return () => controller.abort();
+    }, [reload]);
 
 
     const filteredProblems =
@@ -71,7 +55,7 @@ function Problems({ onRequireLogin }) {
 
             const matchesConcept =
                 concept === "ALL" ||
-                problem.concept === concept;
+                problem.concept.toUpperCase() === concept;
 
             return (
                 matchesSearch &&
@@ -120,7 +104,7 @@ function Problems({ onRequireLogin }) {
 
                     {loading ? (
 
-                        <div className="no-problems">
+                        <div className="no-problems" role="status">
 
                             <h3>
                                 Loading problems...
@@ -137,8 +121,13 @@ function Problems({ onRequireLogin }) {
                             </h3>
 
                             <p>
-                                Please make sure the backend is running.
+                                Check your connection and try loading the problems again.
                             </p>
+                            <button className="problems-retry-button" onClick={() => {
+                                setLoading(true);
+                                setError("");
+                                setReload(value => value + 1);
+                            }}>Try again</button>
 
                         </div>
 

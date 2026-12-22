@@ -187,7 +187,7 @@
 
     box-shadow:
         0 0 0 7px var(--navy-dark),
-        0 0 25px rgba(47, 140, 255, 0.08);
+        0 0 25px rgba(20, 36, 60, 0.08);
 
     transition:
         background-color 0.25s ease,
@@ -196,11 +196,11 @@
 }
 
 .how-step:hover .step-number {
-    background-color: rgba(47, 140, 255, 0.08);
+    background-color: rgba(20, 36, 60, 0.08);
 
     box-shadow:
         0 0 0 7px var(--navy-dark),
-        0 0 30px rgba(47, 140, 255, 0.2);
+        0 0 30px rgba(20, 36, 60, 0.2);
 
     transform: scale(1.05);
 }
@@ -239,9 +239,9 @@
 }
 
 .how-step:hover .step-icon {
-    border-color: rgba(47, 140, 255, 0.5);
+    border-color: rgba(20, 36, 60, 0.5);
 
-    background-color: rgba(47, 140, 255, 0.07);
+    background-color: rgba(20, 36, 60, 0.07);
 }
 
 
@@ -294,7 +294,7 @@
 
     border-radius: 8px;
 
-    background-color: rgba(47, 140, 255, 0.035);
+    background-color: rgba(20, 36, 60, 0.035);
 
     color: var(--text-secondary);
 

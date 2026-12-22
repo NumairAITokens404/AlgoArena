@@ -1,3 +1,4 @@
+import API_URL, { apiFetch } from "../../config/api";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -25,9 +26,10 @@ import RecommendedProblems
     import DashboardQuote
     from "../../components/dashboard/DashboardQuote/DashboardQuote";
 
+import ProgressTracking from "../../components/dashboard/ProgressTracking/ProgressTracking";
 import "./Dashboard.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
 
 function Dashboard() {
 
@@ -48,10 +50,8 @@ function Dashboard() {
 
         try {
 
-            setLoading(true);
-            setError("");
 
-            const response = await fetch(
+            const response = await apiFetch(
                 `${API_URL}/api/dashboard/user/${userId}`
             );
 
@@ -66,6 +66,7 @@ function Dashboard() {
             const data = await response.json();
 
             setDashboard(data);
+            setError("");
 
         } catch (err) {
 
@@ -288,6 +289,8 @@ useEffect(() => {
     }
 />
 
+
+                <ProgressTracking history={dashboard?.progressHistory || []} />
 
                 <ConceptProgress
                     progress={progress}

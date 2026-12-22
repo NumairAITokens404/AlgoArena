@@ -3,7 +3,7 @@
 
     padding: 70px 0 25px;
 
-    background-color: #030d1b;
+    background-color: #101216;
 
     border-top: 1px solid var(--border-blue);
 }
@@ -46,11 +46,11 @@
     align-items: center;
     justify-content: center;
 
-    border: 1px solid rgba(47, 140, 255, 0.4);
+    border: 1px solid rgba(20, 36, 60, 0.4);
 
     border-radius: 9px;
 
-    background-color: rgba(47, 140, 255, 0.08);
+    background-color: rgba(20, 36, 60, 0.08);
 
     color: var(--blue-bright);
 
@@ -161,7 +161,7 @@
 .footer-bottom span {
     margin: 0;
 
-    color: #60748d;
+    color: #b5bcc8;
 
     font-size: 11px;
 }

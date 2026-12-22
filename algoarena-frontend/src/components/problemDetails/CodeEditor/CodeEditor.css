@@ -38,7 +38,7 @@
 }
 
 .code-editor-label {
-    color: #7890aa;
+    color: #7ddbb2;
 
     font-size: 11px;
 
@@ -52,7 +52,7 @@
 
     border-radius: 5px;
 
-    background-color: rgba(47, 140, 255, 0.12);
+    background-color: rgba(20, 36, 60, 0.12);
 
     color: var(--blue-bright);
 
@@ -83,7 +83,7 @@
 
     min-height: 530px;
 
-    background-color: #061426;
+    background-color: #101216;
 
     overflow: hidden;
 }
@@ -110,9 +110,9 @@
 
     border-right: 1px solid rgba(23, 69, 118, 0.55);
 
-    background-color: #061426;
+    background-color: #101216;
 
-    color: #49617c;
+    color: #b5bcc8;
 
     font-family:
         "Cascadia Code",
@@ -157,9 +157,9 @@
 
     overflow: auto;
 
-    background-color: #061426;
+    background-color: #101216;
 
-    color: #f3f7ff;
+    color: #f4f4f5;
 
     font-family:
         "Cascadia Code",
@@ -181,7 +181,7 @@
 }
 
 .code-input::placeholder {
-    color: #506781;
+    color: #b5bcc8;
 
     opacity: 1;
 
@@ -200,17 +200,17 @@
 }
 
 .code-input::-webkit-scrollbar-track {
-    background: #061426;
+    background: #101216;
 }
 
 .code-input::-webkit-scrollbar-thumb {
-    background: #193858;
+    background: #222832;
 
     border-radius: 10px;
 }
 
 .code-input::-webkit-scrollbar-thumb:hover {
-    background: #24527d;
+    background: #14243c;
 }
 
 
@@ -264,7 +264,7 @@
 
     background-color: var(--blue);
 
-    color: white;
+    color: #fcfaf6;
 
     font-size: 13px;
 
@@ -288,7 +288,7 @@
     transform: translateY(-1px);
 
     box-shadow:
-        0 6px 20px rgba(47, 140, 255, 0.22);
+        0 6px 20px rgba(20, 36, 60, 0.22);
 }
 
 
@@ -344,3 +344,15 @@
         justify-content: center;
     }
 }
+.attempt-activity { padding: 12px 18px; color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--border-blue); line-height: 1.6; }
+.attempt-activity p { margin: 6px 0; }
+
+/* Readable activity tiles, without implying that a count proves copying. */
+.attempt-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 4px; }
+.attempt-metric { min-width: 0; padding: 13px 12px 11px; background: #ffffff; border: 1px solid #d8dcd9; border-radius: 12px; box-shadow: 0 2px 4px #10121605; }
+.attempt-metric:first-child { background: #e8f5ed; border-color: #a6d0b7; }
+.attempt-metric dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #000; font-size: 11px; line-height: 1.4; font-weight: 500; }
+.attempt-metric dt svg { flex-shrink: 0; color: #087b59; }
+.attempt-metric dd { margin: 10px 0 0; color: #000; font: 600 clamp(19px, 2vw, 25px)/1.2 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.6px; overflow-wrap: anywhere; }
+@media (max-width: 1100px) and (min-width: 701px) { .attempt-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .attempt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .attempt-metric:first-child { grid-column: 1 / -1; } }

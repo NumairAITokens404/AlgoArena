@@ -1,0 +1,62 @@
+/* Payerline-inspired paper, graphite and emerald theme shared by every route. */
+body, button, input, select, textarea { font-family: var(--font-sans); }
+body { background: var(--paper); color: var(--ink); }
+::selection { background: var(--mint); color: #a7efd1; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+code, pre, .code-input, .line-numbers { font-family: var(--font-mono); }
+.section-label, .problem-details-page-label, .dashboard-header-label { font-family: var(--font-mono); font-weight: 400; color: var(--green); letter-spacing: 1.7px; }
+.navbar { height: 74px; background: #101216ed; backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.navbar-inner { max-width: 1380px; padding: 0 48px; }
+.navbar-logo { color: var(--ink); font-size: 23px; letter-spacing: -.8px; }
+.navbar-logo-wordmark > span { color: var(--ink); }
+.navbar-logo-mark { width: 36px; height: 36px; }
+.navbar-profile,.navbar-login { color: var(--muted); }
+.navbar-avatar { background: #14243c; color: #fcfaf6; }
+.bubble-toggle { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.bubble-toggle:hover,.bubble-toggle.is-open { background: #222832; border-color: #a8b2aa; }
+.bubble-panel { background: var(--surface); border-color: var(--line); box-shadow: 0 16px 40px #101b2b12; }
+.bubble-panel-heading,.bubble-panel-footer { color: var(--muted); }
+.bubble-panel-heading > span:last-child { color: var(--green); }
+.bubble-item { background: #222832; border-color: var(--line); color: var(--ink); }
+.bubble-item.bubble-account-action { background: var(--mint); border-color: var(--mint); color: #a7efd1; }
+.home-page, .home-page main { background: var(--paper); }
+.feature-heading h2,.problems-heading h2,.how-heading h2,.cta-content h2,.learning-heading h2 { font-family: var(--font-serif); font-size: clamp(36px,4vw,54px); font-weight: 400; line-height: 1.1; letter-spacing: -1px; }
+.feature-card,.problem-card,.how-card { box-shadow: none; background: var(--surface); border-color: var(--line); }
+.feature-card:hover,.problem-card:hover { border-color: #b1c8bb; box-shadow: 0 12px 24px -16px #101b2b20; }
+.feature-number,.how-step-number { font-family: var(--font-mono); color: var(--green); }
+.platform-stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat-item h3 { font-family: var(--font-serif); font-weight: 400; color: var(--ink); }
+.footer { background: #101b2b; color: #f4f1ec; border-color: #ffffff1a; }
+.footer h3,.footer h4,.footer-brand h3 { color: #f4f1ec; }
+.footer p,.footer button,.footer a,.footer span { color: #b5bbc3; }
+.footer a:hover,.footer button:hover { color: white; }
+.problems-header h1,.problem-details-top h1,.dashboard-header h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(38px,5vw,60px); }
+.problem-difficulty.easy,.difficulty.easy { color: #7ddbb2; background: #164b3866; border-color: #36765a; }
+.problem-difficulty.medium,.difficulty.medium { color: #f5cd8b; background: #47351c; border-color: #886731; }
+.problem-difficulty.hard,.difficulty.hard { color: #ffaaaa; background: #492626; }
+.auth-submit,.submit-code-button,.problem-login-button,.problems-retry-button,.execution-primary-button,.cta-primary-button,.navbar-get-started { background: #14243c; border-color: #14243c; color: #fcfaf6; }
+.auth-submit:hover,.submit-code-button:hover,.problem-login-button:hover,.problems-retry-button:hover { background: #2a3c4b; color: #fcfaf6; }
+.auth-overlay { background: #101b2b66; }
+.auth-modal,.register-modal { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.auth-modal input,.register-modal input,.code-input { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.code-editor { background: var(--surface); }
+.code-editor-header,.code-editor-footer,.attempt-activity { background: #20252d; border-color: var(--line); }
+.practice-mode-notice { color: #b2dcc7; background: #1b2924; border-color: #cfddd1; }
+@media (max-width: 780px) { .navbar-inner { padding: 0 24px; } .navbar { height: 66px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { scroll-behavior: auto !important; } }
+
+/* Keep body copy and form labels legible on the paper theme. */
+.feature-card p,.how-step p,.problem-card p { color: #c4cad4; font-size: 15px; line-height: 1.7; }
+.section-label,.how-label { font-size: 12px; }
+.problems-header p,.problem-description-text p { color: #c4cad4; }
+input::placeholder,textarea::placeholder { color: #a6afbd; opacity: 1; }
+
+/* This dark card owns its palette, independent of the paper theme. */
+.cta-container { background: linear-gradient(110deg, #102238, #1b2e43); }
+.cta-content h2,.cta-content h2 span,.cta-content p { color: #ffffff; }
+.cta-content .section-label { color: #a8efd1; }
+.cta-primary { color: #ffffff; background: #087b59; border-color: #087b59; text-decoration: none; }
+.cta-primary:hover { color: #ffffff; background: #096447; border-color: #096447; }
+.cta-secondary { color: #ffffff; border-color: #ffffff99; }
+.cta-secondary:hover { color: #ffffff; background: #ffffff14; border-color: #ffffff; }

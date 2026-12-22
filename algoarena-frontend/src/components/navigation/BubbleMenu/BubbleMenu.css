@@ -1,0 +1,18 @@
+.bubble-menu { position: relative; flex-shrink: 0; }
+.bubble-toggle { height: 38px; display: inline-flex; align-items: center; gap: 10px; padding: 0 15px; border: 1px solid #3a414d; border-radius: 24px; background: #222832; color: #f4f4f5; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 160ms, border-color 160ms; }
+.bubble-toggle:hover, .bubble-toggle.is-open { background: #222832; border-color: #3a414d; }
+.bubble-toggle:focus-visible, .bubble-item:focus-visible { outline: 2px solid #e2ded5; outline-offset: 4px; }
+.bubble-panel { position: absolute; right: 0; top: calc(100% + 23px); width: min(340px, calc(100vw - 30px)); padding: 23px; background: #101216; border: 1px solid #3a414d; border-radius: 24px; box-shadow: 0 20px 60px #02091280; animation: bubble-panel-enter 180ms ease-out both; }
+.bubble-panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; color: #7ddbb2; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+.bubble-panel-heading > span:last-child { font-size: 20px; color: #7ddbb2; }
+.bubble-items { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 10px; }
+.bubble-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 62px; padding: 13px 16px; border: 1px solid #3a414d; border-radius: 50px; background: #164b38; color: #b5bcc8; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; transform: rotate(var(--rotation)); animation: bubble-item-enter var(--duration) cubic-bezier(.34,1.56,.64,1) var(--delay) both; transition: color 160ms, background 160ms, border-color 160ms; }
+.bubble-item:hover, .bubble-item:focus-visible { background: var(--hover-bg); color: var(--hover-color); border-color: var(--hover-bg); }
+.bubble-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.bubble-item.bubble-account-action { background: #222832; border-color: #3a414d; color: #7ddbb2; }
+.bubble-item.bubble-account-action:hover, .bubble-item.bubble-account-action:focus-visible { background: var(--hover-bg); color: var(--hover-color); }
+.bubble-panel-footer { margin: 26px 0 0; color: #7ddbb2; font-size: 11px; text-align: center; }
+@keyframes bubble-item-enter { from { opacity: 0; transform: translateY(14px) rotate(0) scale(.75); } to { opacity: 1; transform: translateY(0) rotate(var(--rotation)) scale(1); } }
+@keyframes bubble-panel-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { .bubble-toggle { width: 38px; padding: 0; justify-content: center; } .bubble-toggle > span { display: none; } .bubble-panel { top: calc(100% + 19px); } }
+@media (prefers-reduced-motion: reduce) { .bubble-panel, .bubble-item { animation: none; transition: none; } .bubble-toggle { transition: none; } }

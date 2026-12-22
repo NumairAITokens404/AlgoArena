@@ -13,12 +13,12 @@
     background:
         radial-gradient(
             circle at 100% 0%,
-            rgba(37, 99, 235, 0.09),
+            rgba(20, 36, 60, 0.09),
             transparent 36%
         ),
-        #0b1b2e;
+        #101216;
 
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    border: 1px solid rgba(20, 36, 60, 0.3);
     border-radius: 18px;
 
     box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
@@ -45,8 +45,8 @@
     align-items: center;
     justify-content: center;
 
-    color: #82bdff;
-    background: rgba(37, 99, 235, 0.17);
+    color: #7ddbb2;
+    background: rgba(20, 36, 60, 0.17);
 
     border: 1px solid rgba(77, 162, 255, 0.3);
     border-radius: 14px;
@@ -60,7 +60,7 @@
     display: block;
     margin-bottom: 8px;
 
-    color: #60a5fa;
+    color: #7ddbb2;
 
     font-size: 12px;
     font-weight: 800;
@@ -71,7 +71,7 @@
 .practice-header h2 {
     margin: 0 0 10px;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 
     font-size: clamp(23px, 2.5vw, 30px);
     font-weight: 800;
@@ -83,7 +83,7 @@
     max-width: 800px;
     margin: 0;
 
-    color: #a9c2df;
+    color: #7ddbb2;
 
     font-size: 16px;
     line-height: 1.75;
@@ -119,15 +119,15 @@
 
     text-align: center;
 
-    color: #93b4d8;
-    background: #081a2d;
+    color: #7ddbb2;
+    background: #101216;
 
     border: 1px dashed rgba(96, 165, 250, 0.3);
     border-radius: 14px;
 }
 
 .practice-empty svg {
-    color: #60a5fa;
+    color: #7ddbb2;
 }
 
 .practice-empty p {

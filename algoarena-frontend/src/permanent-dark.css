@@ -1,0 +1,179 @@
+/* Graphite & Steel: one palette for every route. AeroShards retains its original rendering. */
+:root {
+  color-scheme: dark;
+  --paper: #101216;
+  --surface: #1c1f26;
+  --ink: #f2f3f5;
+  --muted: #c0cad7;
+  --line: #3a4655;
+  --mint: #293d50;
+  --green: #aec4df;
+  --navy-dark: transparent;
+  --navy: transparent;
+  --navy-light: #252c36;
+  --navy-card: #1c1f26;
+  --blue: #3e5c76;
+  --blue-bright: #748cab;
+  --blue-soft: #aec4df;
+  --white: #f2f3f5;
+  --text-primary: #f2f3f5;
+  --text-secondary: #c0cad7;
+  --text-muted: #aebdce;
+  --border-blue: #3a4655;
+  --border-soft: #3a4655;
+  --success: #a8d9c2;
+  --warning: #f5cd8b;
+}
+html,body { background: #101216; color: var(--ink); }
+#root,.app-shell { min-height: 100vh; isolation: isolate; }
+.app-shell > .graphite-background {
+  position: fixed; inset: 0; z-index: -1; opacity: 1; mask-image: none;
+  pointer-events: none; background: #101216;
+}
+.app-content { min-height: 100vh; }
+.home-page,.home-page main,.hero-section,.feature-highlights,.featured-problems,
+.how-algoarena-works,.how-it-works,.learning-approach,.platform-stats,.call-to-action,
+.problems-page,.problem-details-page,.dashboard-page,.dashboard-state-page,
+.final-feedback-page,.final-feedback-loading,.final-feedback-error,.quiz-page {
+  background: transparent;
+}
+/* The dark-mode selector must remain transparent too: the shared shard scene
+   is behind the page, so an opaque hero surface hides the live renderer. */
+.hero-section,
+.hero-section[data-shard-mode="dark"] { isolation: auto; background: transparent; }
+.hero-section::before { display: none; }
+.hero-container { z-index: auto; }
+.hero-content { background: transparent; }
+.hero-title,.hero-description,.hero-stats,.hero-footnote,
+.feature-heading,.how-heading,.learning-heading,.stats-intro,.problems-header,.dashboard-header {
+  text-shadow: 0 2px 12px #101216, 0 0 25px #101216;
+}
+
+/* Solid reading surfaces allow the untouched shard highlights to show in the gaps. */
+.app-content :is(.attempt-sheet,.attempt-side-note,.problem-card,.code-editor,.problem-description,.auth-modal,.register-modal,.dashboard-state-card,.no-problems,.quiz-card,.quiz-question-card,.quiz-state-card,.quiz-error-card,.execution-modal,.ai-learning-feedback,[class$="-card"]) {
+  background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: none;
+}
+.app-content :is(h1,h2,h3,h4,h5,h6) { color: var(--ink); }
+.app-content :is(.feature-card,.how-step,.problem-card,.auth-modal,.register-modal,.execution-modal,[class$="-card"]) :is(p,label,small,dt) { color: var(--muted); }
+.app-content :is(.section-label,.how-label,.dashboard-header-label,.problem-details-page-label,.sheet-eyebrow) { color: var(--blue-soft); }
+.navbar { background: #1c1f26ed; border-color: var(--line); }
+.navbar-logo,.navbar-logo-wordmark > span { color: var(--ink); }
+.navbar-avatar,.auth-logo,.register-logo { background: #3e5c76; color: #f2f3f5; }
+.footer { background: #1c1f26f5; border-color: var(--line); }
+.bubble-panel { background: #1c1f26; }
+.bubble-toggle,.bubble-item,.auth-tabs { background: #252c36; color: var(--ink); border-color: var(--line); }
+.bubble-item.bubble-account-action,.auth-tab.active { background: #3e5c76; color: #f2f3f5; }
+.auth-tab,.auth-header p,.auth-field label,.register-field label { color: var(--muted); }
+/* Identical input surfaces in idle, typed, focused and browser autofilled states. */
+.app-content :is(input,select,textarea),
+.app-content :is(.auth-field,.register-field) input:is(:hover,:focus,:active) {
+  background: #171b22; color: #f2f3f5; border-color: var(--line); caret-color: #f2f3f5;
+}
+.app-content :is(input,select,textarea):focus { outline: 2px solid #748cab; outline-offset: 2px; box-shadow: none; }
+.app-content :is(input,textarea)::placeholder { color: #aebdce; opacity: 1; }
+.app-content input:-webkit-autofill,
+.app-content input:-webkit-autofill:hover,
+.app-content input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f2f3f5;
+  -webkit-box-shadow: 0 0 0 1000px #171b22 inset;
+  caret-color: #f2f3f5;
+}
+.app-content input:autofill { background: #171b22; color: #f2f3f5; }
+.auth-overlay,.register-overlay { background: #101216b8; backdrop-filter: blur(10px); }
+.auth-background,.register-background { background: transparent; }
+.auth-background-content,.register-bg-content { display: none; }
+.app-content :is(.auth-submit,.register-submit,.submit-code-button,.problem-login-button,.problems-retry-button,.execution-primary-button,.navbar-get-started,.cta-primary) {
+  background: #3e5c76; border-color: #748cab; color: #f2f3f5;
+}
+.app-content :is(.auth-submit,.register-submit,.submit-code-button,.execution-primary-button) span { color: inherit; }
+.app-content :is(.auth-submit,.register-submit,.submit-code-button,.problem-login-button,.problems-retry-button,.execution-primary-button,.cta-primary):hover { background: #4b6d8a; color: #fff; }
+.hero-section .hero-content { background: transparent; border-radius: 0; padding: 0; }
+.hero-section .hero-title em,.hero-section .hero-stat-serif { color: #aec4df; }
+.hero-section .hero-description,.hero-section .hero-footnote,.hero-section .hero-stats dt { color: #d0d8e3; }
+.hero-section .hero-label { background: #1c1f26; color: var(--muted); border-color: var(--line); text-shadow: none; }
+.hero-label > span { background: #3e5c76; color: #f2f3f5; }
+.hero-primary-button { background: #f2f3f5; color: #1c1f26; border-color: #f2f3f5; }
+.hero-primary-button:hover { background: #dce4ef; color: #1c1f26; }
+.hero-secondary-button { background: #1c1f26; color: var(--ink); border-color: #748cab; }
+.hero-stats { border-color: var(--line); }
+/* One floating preview with a small overlapping note, as in the reference. */
+.attempt-preview { padding-bottom: 70px; }
+.attempt-sheet { animation: sheet-float 8s ease-in-out infinite; box-shadow: 0 32px 65px -30px #000b !important; }
+.attempt-side-note { position: absolute; left: -28px; bottom: 12px; margin: 0; animation: note-float 6s ease-in-out infinite; z-index: 2; box-shadow: 0 16px 36px -14px #000c !important; }
+.attempt-sheet-bar,.preview-code,.code-editor-header,.code-editor-footer,.attempt-activity,.line-numbers { background: #171b22; border-color: var(--line); color: var(--muted); }
+.preview-code code,.code-editor .code-input { color: #e1e7ef; }
+.preview-code i { color: #aec4df; }
+.attempt-checks { border-color: var(--line); }
+.attempt-checks li { background: #1c1f26; border-color: var(--line); }
+.attempt-checks li.check-current { background: #293d50 !important; }
+.attempt-checks li.check-warning { background: #302a22; }
+.attempt-checks li > div > span,.attempt-sheet-intro h2,.attempt-ring > span { color: var(--ink); }
+.attempt-sheet-intro p,.attempt-sheet-footer,.attempt-side-note small,.check-note,.check-awaiting { color: var(--muted); }
+.check-correction,.attempt-state.complete { background: #243b34; color: #bce4d0; }
+.check-warning-note,.review-warning,.attempt-state.has-warnings { background: #473820; color: #f5cd8b; }
+.attempt-state,.review-pending { background: #293d50; color: #d7e4f4; }
+.check-symbol.done,.review-ready { background: #3e5c76; color: #fff; }
+.attempt-ring circle { stroke: #3a4655; }
+.attempt-ring circle.ring-fill { stroke: #aec4df; }
+.check-label { background-image: linear-gradient(#aec4df,#aec4df); }
+/* Remove repeated enclosing cards: headings and explanatory sections flow openly. */
+:is(.feature-heading,.problems-heading,.how-heading,.how-header,.learning-heading,.stats-intro,.problems-header) { background: transparent; padding: 0; border: 0; border-radius: 0; }
+.app-content :is(.feature-card,.how-card,.how-step) { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 26px 0; box-shadow: none; transform: none; }
+.feature-grid { gap: 32px; }
+.feature-arrow { display: none; }
+.app-content .how-step .step-icon { background: #293d50; color: #d8e4f3; border-color: var(--line); }
+.cta-container { background: #1c1f26; border: 1px solid var(--line); box-shadow: none; }
+/* A single list of problems replaces dozens of separate cards. */
+.problems-page .problems-grid { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.problems-page .problem-card { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 20px; align-items: center; padding: 20px 24px; min-height: 84px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; text-decoration: none; transform: none; }
+.problems-page .problem-card:last-child { border-bottom: 0; }
+.problems-page .problem-card:hover { background: #252d38; }
+.problems-page .problem-card:focus-visible { outline: 2px solid #aec4df; outline-offset: -3px; }
+.problem-row-title { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.problem-row-title h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.problem-row-number { font: 12px var(--font-mono); color: #aebdce; min-width: 25px; }
+.problem-row-concept { margin-top: 4px; display: block; color: var(--muted); font-size: 12px; }
+.problem-row-open { color: #aec4df; font-size: 13px; white-space: nowrap; }
+.problem-difficulty.easy,.difficulty.easy { background: #263b35; color: #b1e0ca; border-color: #426455; }
+.problem-difficulty.medium,.difficulty.medium { background: #3d3323; color: #f5cd8b; border-color: #705a32; }
+.problem-difficulty.hard,.difficulty.hard { background: #402c32; color: #f0b4c0; border-color: #71424e; }
+/* Concepts share dividers rather than one box per metric. */
+.concept-progress-grid { gap: 0 30px; }
+.app-content .concept-progress-card { background: #1c1f26eb; border: 0; border-top: 1px solid var(--line); border-radius: 0; min-height: auto; padding: 24px; transform: none; box-shadow: none; }
+.concept-progress-fill,.overview-progress-fill { background: #748cab; }
+.attempt-metrics { gap: 0; }
+.app-content .attempt-metric,.app-content .attempt-metric:first-child { background: transparent; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.app-content .attempt-metric:first-child { border-left: 0; }
+.attempt-metric dt { color: var(--muted); }
+.attempt-metric dd { color: var(--ink); }
+.attempt-metric dt svg { color: #aec4df; }
+.activity-ribbon { --ac-base: #1c1f26; }
+.no-problems { min-height: 150px; padding: 36px 20px; }
+.problem-loading-hint { font-size: 13px; color: var(--muted); }
+.final-feedback-error { min-height: calc(100svh - 74px); display: grid; place-items: center; padding: 40px 24px; }
+.final-feedback-error-card { max-width: 560px; padding: 36px; border: 1px solid var(--line); border-radius: 20px; text-align: center; }
+::selection { background: #3e5c76; color: #fff; }
+@keyframes sheet-float { 0%,100% { transform: translateY(0) rotate(-.3deg); } 50% { transform: translateY(-10px) rotate(.3deg); } }
+@media (max-width: 780px) {
+ .hero-content { padding: 0; }
+ .attempt-side-note { left: -8px; bottom: 12px; }
+ .feature-grid { gap: 20px; }
+ .problems-page .problem-card { grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 18px 16px; }
+ .problem-row-open { display: none; }
+ .dashboard-container { width: calc(100% - 36px); }
+}
+@media (prefers-reduced-motion: reduce) { .attempt-sheet,.attempt-side-note { animation: none; } }
+
+/* Keep the hero preview compact enough to float beside the headline. */
+.hero-section[data-shard-mode="dark"] .hero-title em,
+.hero-section[data-shard-mode="dark"] .hero-stat-serif { color: #aec4df; }
+.hero-container { padding-top: 64px; padding-bottom: 64px; }
+.hero-section .attempt-checks li { min-height: 0; padding: 10px 13px; font-size: 12px; }
+.hero-section :is(.check-note,.check-correction,.check-warning-note,.check-awaiting) { font-size: 11px; line-height: 1.5; margin-top: 5px; }
+.hero-section :is(.check-warning-note,.check-correction) { padding: 6px 8px; }
+.hero-section .attempt-sheet-intro { padding: 18px 24px; }
+.hero-section .attempt-sheet-footer { min-height: 54px; padding: 14px 24px; }
+.hero-section .attempt-preview-controls { padding-bottom: 14px; }
+.hero-section .attempt-side-note { max-width: 230px; }
+.featured-problems .problem-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: #1c1f26eb; box-shadow: none; }
+@media (max-width: 780px) { .hero-container { padding: 42px 24px; } }

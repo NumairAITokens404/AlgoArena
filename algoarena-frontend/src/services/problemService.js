@@ -38,27 +38,37 @@ const QUIZ_QUESTION_URL =
 // Get all problems
 // ===============================
 
-export const getAllProblems = async () => {
-
-    const response =
-        await axios.get(PROBLEM_URL);
-
-    return response.data;
+let catalogRequest;
+let cachedCatalog;
+// Public descriptions are served with the frontend, without waiting for the API to wake.
+// The execution service remains authoritative for authenticated submissions and grading.
+export const getAllProblems = async (options = {}) => {
+    if (options.signal?.aborted) throw new axios.CanceledError();
+    if (!catalogRequest) {
+        catalogRequest = axios.get('/problem-catalog.json', { timeout: 8000, withCredentials: false })
+            .then(response => {
+                if (!Array.isArray(response.data) || !response.data.length || !response.data.every(problem => Number.isInteger(problem.id) && typeof problem.title === 'string' && typeof problem.concept === 'string' && typeof problem.difficulty === 'string')) {
+                    throw new Error('Invalid problem catalog');
+                }
+                return response.data;
+            })
+            .catch(() => axios.get(PROBLEM_URL, { timeout: 20000 }).then(response => {
+                if (!Array.isArray(response.data)) throw new Error('Invalid problem response');
+                return response.data;
+            }))
+            .then(data => { cachedCatalog = data; return data; })
+            .catch(error => { catalogRequest = undefined; throw error; });
+    }
+    const data = await catalogRequest;
+    if (options.signal?.aborted) throw new axios.CanceledError();
+    return data;
 };
-
-
-// ===============================
-// Get problem by ID
-// ===============================
-
-export const getProblemById = async (id) => {
-
-    const response =
-        await axios.get(
-            `${PROBLEM_URL}/${id}`
-        );
-
-    return response.data;
+export const getCachedProblems = () => cachedCatalog;
+export const getProblemById = async id => {
+    const catalog = await getAllProblems();
+    const problem = catalog.find(item => item.id === Number(id));
+    if (!problem) throw new Error('Problem not found.');
+    return problem;
 };
 
 

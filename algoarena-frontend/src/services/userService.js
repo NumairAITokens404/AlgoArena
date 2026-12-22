@@ -1,5 +1,6 @@
+import API_URL, { apiFetch } from "../config/api";
 const API_BASE_URL =
-    `${import.meta.env.VITE_API_URL}/api/users`;
+    `${API_URL}/api/users`;
 
 
 export async function loginUser(
@@ -7,7 +8,7 @@ export async function loginUser(
     password
 ) {
 
-    const response = await fetch(
+    const response = await apiFetch(
         `${API_BASE_URL}/login`,
         {
             method: "POST",
@@ -57,7 +58,7 @@ export async function registerUser(
     password
 ) {
 
-    const response = await fetch(
+    const response = await apiFetch(
         `${API_BASE_URL}/register`,
         {
             method: "POST",
@@ -119,6 +120,8 @@ export function getUserId() {
 
 
 export function logoutUser() {
+
+    void apiFetch(`${API_URL}/api/users/logout`, { method: "POST" });
 
     localStorage.removeItem(
         "algoarenaUser"

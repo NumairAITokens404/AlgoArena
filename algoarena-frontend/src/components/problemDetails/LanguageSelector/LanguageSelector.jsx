@@ -1,10 +1,6 @@
 import "./LanguageSelector.css";
 
-function LanguageSelector({ language, setLanguage }) {
-
-    const languages = [
-        "Java"
-    ];
+function LanguageSelector({ language, setLanguage, languages = ["JavaScript", "Python", "C++"], disabled = false }) {
 
     return (
         <div className="language-selector">
@@ -15,6 +11,7 @@ function LanguageSelector({ language, setLanguage }) {
 
             <select
                 id="language"
+                disabled={disabled}
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
             >

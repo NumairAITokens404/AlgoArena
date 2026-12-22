@@ -22,11 +22,11 @@
         ),
         linear-gradient(
             135deg,
-            #081a30,
-            #0b294b
+            #101216,
+            #222832
         );
 
-    border: 1px solid #174e80;
+    border: 1px solid #3a414d;
 
     border-radius: 22px;
 
@@ -77,7 +77,7 @@
 
     border: 1px solid rgba(47, 145, 255, 0.22);
 
-    color: #3295ff;
+    color: #7ddbb2;
 
     font-size: 52px;
 
@@ -112,7 +112,7 @@
 
     letter-spacing: 2.5px;
 
-    color: #3295ff;
+    color: #7ddbb2;
 }
 
 .dashboard-quote-content h2 {
@@ -124,7 +124,7 @@
 
     font-weight: 700;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 }
 
 .dashboard-quote-content p {
@@ -134,7 +134,7 @@
 
     line-height: 1.7;
 
-    color: #9bb2ca;
+    color: #7ddbb2;
 }
 
 

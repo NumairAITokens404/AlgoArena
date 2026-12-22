@@ -1,10 +1,11 @@
+import API_URL from "../config/api";
 import axios from "axios";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/users`;
+const USER_API_URL = `${API_URL}/api/users`;
 
 export const registerUser = async (userData) => {
     const response = await axios.post(
-        `${API_URL}/register`,
+        `${USER_API_URL}/register`,
         userData
     );
 
@@ -13,7 +14,7 @@ export const registerUser = async (userData) => {
 
 export const loginUser = async (loginData) => {
     const response = await axios.post(
-        `${API_URL}/login`,
+        `${USER_API_URL}/login`,
         loginData
     );
 

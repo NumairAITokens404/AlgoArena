@@ -7,7 +7,9 @@ import { getLoggedInUserId } from "./authUtils";
 
 export const runCode = async (
     problemId,
-    code
+    code,
+    activity = {},
+    language = "JavaScript"
 ) => {
 
     const userId =
@@ -30,9 +32,12 @@ export const runCode = async (
 
     const requestData = {
 
+        ...activity,
         problemId: Number(problemId),
 
         code: code,
+
+        language,
 
         userId: Number(userId)
 

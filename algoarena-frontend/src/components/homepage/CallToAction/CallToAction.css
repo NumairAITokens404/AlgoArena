@@ -110,7 +110,7 @@
 
     background-color: var(--blue);
 
-    color: white;
+    color: #f4f4f5;
 }
 
 .cta-primary:hover {
@@ -136,7 +136,7 @@
 
     color: var(--blue-bright);
 
-    background-color: rgba(47, 140, 255, 0.06);
+    background-color: rgba(20, 36, 60, 0.06);
 }
 
 /* Decorative background */
@@ -152,7 +152,7 @@
 .cta-circle {
     position: absolute;
 
-    border: 1px solid rgba(47, 140, 255, 0.18);
+    border: 1px solid rgba(20, 36, 60, 0.18);
 
     border-radius: 50%;
 }
@@ -184,7 +184,7 @@
 
     border-radius: 50%;
 
-    background-color: rgba(47, 140, 255, 0.07);
+    background-color: rgba(20, 36, 60, 0.07);
 
     filter: blur(50px);
 }

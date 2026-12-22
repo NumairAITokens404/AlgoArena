@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 function FeaturedProblems() {
     const problems = [
         {
+            id: 1,
             difficulty: "EASY",
             title: "Two Sum",
             description:
@@ -11,13 +12,15 @@ function FeaturedProblems() {
             concept: "Hash Map"
         },
         {
-            difficulty: "MEDIUM",
+            id: 3,
+            difficulty: "EASY",
             title: "Binary Search",
             description:
                 "Search for a target value efficiently inside a sorted array.",
             concept: "Binary Search"
         },
         {
+            id: 7,
             difficulty: "MEDIUM",
             title: "Longest Substring",
             description:
@@ -61,7 +64,8 @@ function FeaturedProblems() {
                 <div className="problems-grid">
 
                     {problems.map((problem) => (
-                        <article
+                        <Link
+                            to={`/problems/${problem.id}`}
                             className="problem-card"
                             key={problem.title}
                         >
@@ -100,7 +104,7 @@ function FeaturedProblems() {
 
                             </div>
 
-                        </article>
+                        </Link>
                     ))}
 
                 </div>

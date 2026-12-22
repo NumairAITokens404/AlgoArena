@@ -207,7 +207,7 @@
 
     background: var(--blue-bright);
 
-    color: white;
+    color: #fcfaf6;
 }
 
 .execution-primary-button:hover {
@@ -287,7 +287,7 @@
 
     height: 42px;
 
-    border: 3px solid rgba(47, 140, 255, 0.18);
+    border: 3px solid rgba(20, 36, 60, 0.18);
 
     border-top-color: var(--blue-bright);
 

@@ -1,0 +1,62 @@
+/* Reading surfaces stay local to copy; the shared AeroShards scene stays intact. */
+:root {
+  --muted: #cbd5e1;
+  --text-secondary: #cbd5e1;
+  --text-muted: #bdcadd;
+}
+.app-content :is(.hero-content,.problems-header,.problems-heading,.how-header,.stats-intro,.progress-tracking-heading,.dashboard-section-heading,.problem-details-top) {
+  position: relative;
+  isolation: isolate;
+}
+.app-content :is(.hero-content,.problems-header,.problems-heading,.how-header,.stats-intro,.progress-tracking-heading,.dashboard-section-heading,.problem-details-top)::after {
+  content: '';
+  position: absolute;
+  inset: -22px -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: #101216f7;
+  filter: blur(14px);
+}
+/* Avoid blurred small text: contrast comes from its backing, not a text glow. */
+.app-content :is(.hero-title,.hero-description,.hero-stats,.hero-footnote,.problems-header,.problems-heading,.how-header,.stats-intro,.dashboard-section-heading) { text-shadow: none; }
+.hero-section[data-shard-mode="dark"] :is(.hero-label,.hero-description,.hero-stats,.hero-footnote) { text-shadow: none; }
+.hero-section .hero-description { font-size: 18px; line-height: 1.8; }
+.hero-section .hero-footnote { font-size: 14px; line-height: 1.6; }
+.hero-section .hero-stats dt { font-size: 13px; }
+.hero-section .attempt-sheet-intro p { font-size: 14px; }
+.hero-section .attempt-checks li { font-size: 14px; line-height: 1.6; padding: 12px 14px; }
+.hero-section :is(.check-note,.check-correction,.check-warning-note,.check-awaiting) { font-size: 13px; line-height: 1.6; }
+.hero-section :is(.attempt-sheet-bar,.attempt-state,.attempt-sheet-footer,.attempt-preview-controls button,.attempt-preview-controls > span,.attempt-side-note small) { font-size: 13px; line-height: 1.6; }
+.attempt-demo-label { display: inline-flex; background: #101216f5; padding: 4px 8px; border-radius: 4px; }
+.attempt-preview-controls { position: relative; z-index: 3; }
+.attempt-preview-controls button,.attempt-preview-controls > span { background: #101216f5; border-radius: 5px; padding: 4px 7px; }
+.app-content :is(.problems-header,.problems-heading,.how-header,.stats-intro,.dashboard-section-heading) p { font-size: 16px; line-height: 1.75; color: #d3dce8; }
+.app-content :is(.how-step,.feature-card,.problem-card,.problem-description,[class$="-card"]) p { font-size: max(14px, 1em); line-height: 1.7; }
+/* One quiet band per information group avoids a separate box around every item. */
+.app-content :is(.steps-wrapper,.stats-grid) { background: #101216f5; padding: 24px; border-radius: 0; }
+.app-content .stat-item p { font-size: 14px; color: #cbd5e1; }
+.app-content .featured-problems .problem-card { background: #1c1f26; text-decoration: none; }
+.app-content .problem-filters { background: #1c1f26; }
+.app-content :is(.custom-filter-button,.custom-filter-option,.search-wrapper input) { font-size: 14px; color: #f2f3f5; }
+.app-content .custom-filter-menu { background: #1c1f26; color: #f2f3f5; }
+.app-content .problems-result-header { display: inline-block; background: #101216f5; padding: 6px 10px; font-size: 13px; color: #cbd5e1; }
+.app-content :is(.problem-row-concept,.problem-row-open) { font-size: 14px; color: #cbd5e1; }
+.app-content .problem-row-number { font-size: 13px; color: #bdcadd; }
+.app-content :is(.auth-field,.register-field) :is(label,input) { font-size: 16px; }
+.app-content :is(.auth-header,.register-header) p { font-size: 15px; }
+.app-content :is(.auth-switch,.register-switch,.auth-switch button,.register-switch button,.auth-message,.register-message) { font-size: 14px; }
+.app-content .attempt-metric dt { font-size: 13px; }
+.app-content .attempt-activity { font-size: 14px; }
+.app-content :is(.progress-tracking-summary,.progress-tracking-note) { display: block; width: fit-content; background: #101216f5; padding: 6px 10px; font-size: 14px !important; }
+.app-content .footer :is(p,a,button,small) { font-size: 14px; line-height: 1.7; color: #cbd5e1; }
+@media (max-width: 780px) {
+  .app-content :is(.hero-content,.problems-header,.problems-heading,.how-header,.stats-intro,.progress-tracking-heading,.dashboard-section-heading,.problem-details-top)::after { inset: -14px -12px; filter: blur(8px); }
+  .hero-section .hero-description { font-size: 17px; }
+  .app-content :is(.steps-wrapper,.stats-grid) { padding: 18px; }
+}
+
+/* Steel used as a surface is too dark for text; heading accents use pale steel. */
+.app-content h2 span { color: #aec4df; }
+.app-content :is(.view-problems-button,.hero-secondary-button,.cta-secondary) { background: #1c1f26; color: #f2f3f5; border-color: #748cab; font-size: 14px; }
+.app-content :is(.view-problems-button,.hero-secondary-button,.cta-secondary):hover { background: #293d50; color: #fff; }
+.app-content :is(.solve-text,.concept-tag,.feature-number,.how-step-number) { color: #cbd5e1; font-size: 13px; }

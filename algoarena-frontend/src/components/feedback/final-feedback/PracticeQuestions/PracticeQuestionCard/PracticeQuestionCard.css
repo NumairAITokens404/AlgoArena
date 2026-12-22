@@ -14,10 +14,10 @@
     gap: 16px;
     padding: 20px;
 
-    color: #f5f8ff;
-    background: linear-gradient(135deg, #0a2038, #081a2d);
+    color: #f4f4f5;
+    background: linear-gradient(135deg, #101216, #101216);
 
-    border: 1px solid rgba(59, 130, 246, 0.32);
+    border: 1px solid rgba(20, 36, 60, 0.32);
     border-radius: 14px;
 
     cursor: pointer;
@@ -33,7 +33,7 @@
 .practice-question-card:hover {
     transform: translateY(-3px);
 
-    background: linear-gradient(135deg, #102b49, #0b2038);
+    background: linear-gradient(135deg, #222832, #222832);
 
     border-color: rgba(77, 162, 255, 0.8);
 
@@ -45,7 +45,7 @@
 }
 
 .practice-question-card:focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid #e2ded5;
     outline-offset: 4px;
 }
 
@@ -62,8 +62,8 @@
     align-items: center;
     justify-content: center;
 
-    color: #82bdff;
-    background: rgba(37, 99, 235, 0.16);
+    color: #7ddbb2;
+    background: rgba(20, 36, 60, 0.16);
 
     border: 1px solid rgba(77, 162, 255, 0.28);
     border-radius: 12px;
@@ -93,7 +93,7 @@
     min-width: 0;
     margin: 0;
 
-    color: #f5f8ff;
+    color: #f4f4f5;
 
     font-size: 17px;
     font-weight: 750;
@@ -109,10 +109,10 @@
     max-width: 100%;
     padding: 5px 9px;
 
-    color: #93c5fd;
-    background: rgba(37, 99, 235, 0.13);
+    color: #7ddbb2;
+    background: rgba(20, 36, 60, 0.13);
 
-    border: 1px solid rgba(59, 130, 246, 0.25);
+    border: 1px solid rgba(20, 36, 60, 0.25);
     border-radius: 6px;
 
     font-size: 10px;
@@ -126,7 +126,7 @@
 .practice-question-content p {
     margin: 0;
 
-    color: #9bb2cc;
+    color: #7ddbb2;
 
     font-size: 14px;
     line-height: 1.7;
@@ -152,10 +152,10 @@
 
     padding: 10px 12px;
 
-    color: #82bdff;
-    background: rgba(37, 99, 235, 0.1);
+    color: #7ddbb2;
+    background: rgba(20, 36, 60, 0.1);
 
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(20, 36, 60, 0.2);
     border-radius: 9px;
 
     font-size: 13px;
@@ -174,9 +174,9 @@
 }
 
 .practice-question-card:hover .practice-solve {
-    color: #ffffff;
-    background: #174e80;
-    border-color: #347fc0;
+    color: #f4f4f5;
+    background: #14243c;
+    border-color: #3a414d;
 }
 
 .practice-question-card:hover .practice-solve svg {

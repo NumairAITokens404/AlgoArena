@@ -27,7 +27,9 @@ function ProblemFilters({
         { value: "ARRAYS", label: "Arrays" },
         { value: "SLIDING WINDOW", label: "Sliding Window" },
         { value: "STACK", label: "Stack" },
-        { value: "LINKED LIST", label: "Linked List" }
+        { value: "LINKED LIST", label: "Linked List" },
+        { value: "TWO POINTERS", label: "Two Pointers" },
+        { value: "DYNAMIC PROGRAMMING", label: "Dynamic Programming" }
     ];
 
     const getDifficultyLabel = () => {

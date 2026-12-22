@@ -179,7 +179,7 @@
 }
 
 .problem-example span {
-    color: #71859c;
+    color: #b5bcc8;
 
     font-size: 11px;
 
@@ -191,7 +191,7 @@
 }
 
 .problem-example code {
-    color: #b9d8ff;
+    color: #f4f4f5;
 
     font-family:
         "Cascadia Code",
@@ -216,7 +216,7 @@
 
     border-top: 1px solid rgba(23, 69, 118, 0.5);
 
-    color: #71859c;
+    color: #b5bcc8;
 
     font-size: 12px;
 }

@@ -1,0 +1,27 @@
+{
+  "name": "algoarena",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "algoarena-backend",
+    "algoarena-frontend"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"npm run dev --workspace algoarena-backend\" \"npm run dev --workspace algoarena-frontend\"",
+    "start": "npm run build && npm run start --workspace algoarena-backend",
+    "build": "npm run build --workspace algoarena-frontend",
+    "test": "npm test --workspace algoarena-backend",
+    "lint": "npm run lint --workspace algoarena-frontend",
+    "test:gemini": "node scripts/test-gemini.mjs",
+    "test:compiler": "node scripts/test-online-compiler.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "@modelcontextprotocol/server": "^2.3.0"
+  }
+}
