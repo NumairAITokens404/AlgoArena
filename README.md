@@ -1,6 +1,15 @@
 # AlgoArena
 
-A React + Express + MongoDB coding practice app. Solve problems in JavaScript, Python, or C++, answer conceptual questions, and track progress. Gemini can analyze your actual implementation and grade your explanations. Hindsight integration is deferred.
+A coding practice platform built with React, Express, and MongoDB. Solve problems in JavaScript, Python, or C++, explain your reasoning through conceptual quizzes, and track learning progress. Optional Gemini integration analyzes implementations and grades explanations; OnlineCompiler supports remote code execution.
+
+## Features
+
+- Thirty seeded problems with language-specific starter templates and test cases.
+- Code submissions, conceptual quizzes, saved feedback, and progress recommendations.
+- Account sessions and persistent MongoDB storage.
+- Optional Gemini feedback and OnlineCompiler execution; local development modes are documented below.
+
+Hindsight integration is deferred.
 
 ## Run locally
 
